@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrendSpot - Latest Trending Apps</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">&#9670;</span>
+        <span class="logo-text">TrendSpot</span>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search trending apps..." autocomplete="off">
+      </div>
+      <nav>
+        <button class="nav-btn active" data-view="grid">Grid</button>
+        <button class="nav-btn" data-view="list">List</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Discover What's Trending</h1>
+      <p>Stay ahead with the hottest apps everyone is talking about right now.</p>
+    </section>
+
+    <section class="filters">
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" data-category="all">All</button>
+        <button class="pill" data-category="social">Social</button>
+        <button class="pill" data-category="productivity">Productivity</button>
+        <button class="pill" data-category="entertainment">Entertainment</button>
+        <button class="pill" data-category="gaming">Gaming</button>
+        <button class="pill" data-category="health">Health &amp; Fitness</button>
+        <button class="pill" data-category="finance">Finance</button>
+        <button class="pill" data-category="education">Education</button>
+      </div>
+      <div class="sort-control">
+        <label for="sortSelect">Sort by:</label>
+        <select id="sortSelect">
+          <option value="trending">Trending</option>
+          <option value="rating">Top Rated</option>
+          <option value="downloads">Most Downloads</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="stats-bar">
+      <div class="stat"><span class="stat-number" id="totalApps">0</span><span class="stat-label">Apps Listed</span></div>
+      <div class="stat"><span class="stat-number" id="totalCategories">8</span><span class="stat-label">Categories</span></div>
+      <div class="stat"><span class="stat-number" id="totalDownloads">0</span><span class="stat-label">Total Downloads</span></div>
+    </section>
+
+    <section class="app-grid" id="appGrid"></section>
+
+    <div class="no-results" id="noResults" style="display:none;">
+      <p>No apps found matching your search.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 TrendSpot. Discover the latest trending apps.</p>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="appModal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
