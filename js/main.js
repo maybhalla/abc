@@ -60,7 +60,6 @@ function animateCounters() {
         function step(currentTime) {
             const elapsed = currentTime - startTime;
             const progress = Math.min(elapsed / duration, 1);
-            // Ease out cubic
             const eased = 1 - Math.pow(1 - progress, 3);
             counter.textContent = Math.round(target * eased);
 
@@ -79,7 +78,7 @@ function animateCounters() {
 const aboutSection = document.getElementById('about');
 let countersAnimated = false;
 
-const observer = new IntersectionObserver(entries => {
+const counterObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting && !countersAnimated) {
             countersAnimated = true;
@@ -88,7 +87,24 @@ const observer = new IntersectionObserver(entries => {
     });
 }, { threshold: 0.3 });
 
-observer.observe(aboutSection);
+if (aboutSection) {
+    counterObserver.observe(aboutSection);
+}
+
+// Fade-in animation on scroll
+const fadeElements = document.querySelectorAll('.skill-category, .project-card, .about-text, .contact-form');
+
+fadeElements.forEach(el => el.classList.add('fade-in'));
+
+const fadeObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+fadeElements.forEach(el => fadeObserver.observe(el));
 
 // Contact form handling
 const contactForm = document.getElementById('contact-form');
@@ -99,7 +115,6 @@ contactForm.addEventListener('submit', (e) => {
     const formData = new FormData(contactForm);
     const data = Object.fromEntries(formData.entries());
 
-    // Basic validation
     if (!data.name || !data.email || !data.message) {
         return;
     }
