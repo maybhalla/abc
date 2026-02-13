@@ -477,6 +477,401 @@
     line-height: 1.5;
 }
 
+/* ===== Squad Composition ===== */
+.squad-config {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.squad-row {
+    display: grid;
+    grid-template-columns: 1fr 90px 110px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.squad-row:last-child {
+    border-bottom: none;
+}
+
+.squad-row-header {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text-light);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--color-border);
+}
+
+.squad-role-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.squad-rate {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-align: center;
+}
+
+.squad-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.stepper-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: var(--color-bg-alt);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text);
+    transition: all var(--transition);
+    font-family: var(--font-sans);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stepper-btn:hover {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.stepper-val {
+    width: 36px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-text);
+    border-left: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    height: 32px;
+    line-height: 32px;
+}
+
+.hours-per-sp {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+.hours-per-sp label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--color-text);
+}
+
+.hours-slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hours-slider-wrap input[type="range"] {
+    flex: 1;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--color-border);
+    border-radius: 3px;
+    outline: none;
+}
+
+.hours-slider-wrap input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: 3px solid #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.hours-slider-wrap input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: 3px solid #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.hours-slider-val {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    min-width: 50px;
+    text-align: right;
+}
+
+/* ===== Cost Estimate Card ===== */
+.cost-card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+}
+
+.cost-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text-light);
+}
+
+.cost-total {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #16a34a;
+    line-height: 1;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.cost-meta {
+    margin-bottom: 16px;
+}
+
+.cost-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--color-bg-alt);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+}
+
+.cost-meta-row span:first-child {
+    color: var(--color-text-light);
+    font-weight: 500;
+}
+
+.cost-meta-val {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.cost-breakdown {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.cost-breakdown h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text-light);
+    margin-bottom: 10px;
+}
+
+.cost-role-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 0.82rem;
+    border-bottom: 1px solid var(--color-bg-alt);
+}
+
+.cost-role-row:last-child {
+    border-bottom: none;
+}
+
+.cost-role-name {
+    color: var(--color-text-light);
+}
+
+.cost-role-detail {
+    text-align: right;
+}
+
+.cost-role-hrs {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    margin-right: 8px;
+}
+
+.cost-role-amt {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.cost-range {
+    border-top: 1px solid var(--color-border);
+    padding-top: 14px;
+}
+
+.cost-range-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    font-size: 0.83rem;
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+
+.cost-range-row span:first-child {
+    color: var(--color-text-light);
+    font-weight: 500;
+}
+
+.cost-range-val {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.cost-range-likely {
+    background: rgba(22, 163, 74, 0.08);
+}
+
+.cost-range-likely .cost-range-val {
+    color: #16a34a;
+    font-weight: 800;
+}
+
+/* ===== Rate Card Section ===== */
+.ratecard-section {
+    padding: 80px 0;
+}
+
+.ratecard-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 48px;
+}
+
+.ratecard-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.ratecard-table thead {
+    background: var(--color-text);
+    color: #fff;
+}
+
+.ratecard-table th {
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ratecard-table th:first-child {
+    border-radius: var(--radius) 0 0 0;
+}
+
+.ratecard-table th:last-child {
+    border-radius: 0 var(--radius) 0 0;
+}
+
+.ratecard-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+
+.ratecard-table tbody tr:hover {
+    background: var(--color-bg-alt);
+}
+
+.ratecard-table td:nth-child(2),
+.ratecard-table td:nth-child(3),
+.ratecard-table td:nth-child(4) {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.ratecard-use-cases {
+    margin-top: 16px;
+}
+
+.ratecard-use-cases h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.usecase-cost-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.usecase-cost-card {
+    text-align: center;
+    padding: 28px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-bg-alt);
+    transition: all var(--transition);
+}
+
+.usecase-cost-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+}
+
+.usecase-cost-icon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.usecase-cost-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.usecase-cost-sp {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.usecase-cost-range {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #16a34a;
+    margin-bottom: 8px;
+}
+
+.usecase-cost-card p {
+    font-size: 0.78rem;
+    color: var(--color-text-light);
+    line-height: 1.4;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
     .calc-layout {
@@ -559,5 +954,25 @@
 
     .history-actions {
         flex-direction: column;
+    }
+
+    .squad-row {
+        grid-template-columns: 1fr 70px 100px;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .squad-role-name {
+        font-size: 0.82rem;
+    }
+
+    .usecase-cost-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .usecase-cost-grid {
+        grid-template-columns: 1fr 1fr;
     }
 }

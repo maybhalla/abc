@@ -45,6 +45,40 @@
         'spike': { complexity: 2, ui: 0, data: 1, testing: 0, risk: 5, dependencies: 0 }
     };
 
+    // --- Rate Card (USD/hr) ---
+    const RATE_CARD = {
+        'tech-lead':  { label: 'Tech Lead',              rate: 185 },
+        'frontend':   { label: 'Frontend Developer',     rate: 135 },
+        'backend':    { label: 'Backend Developer',      rate: 140 },
+        'fullstack':  { label: 'Full-Stack Developer',   rate: 150 },
+        'qa':         { label: 'QA Engineer',             rate: 110 },
+        'designer':   { label: 'UI/UX Designer',          rate: 120 },
+        'devops':     { label: 'DevOps Engineer',          rate: 155 },
+        'pm':         { label: 'Product / Scrum Master',   rate: 160 }
+    };
+
+    // Default squad headcounts
+    const DEFAULT_SQUAD = {
+        'tech-lead': 0, 'frontend': 1, 'backend': 1, 'fullstack': 0,
+        'qa': 1, 'designer': 0, 'devops': 0, 'pm': 0
+    };
+
+    // Role allocation weights based on use-case category scores
+    // Determines what % of total hours each role contributes
+    // Keys map: category -> roles that are most involved
+    const ROLE_ALLOCATION = {
+        'tech-lead':  { complexity: 0.25, ui: 0.05, data: 0.15, testing: 0.05, risk: 0.30, dependencies: 0.20 },
+        'frontend':   { complexity: 0.15, ui: 0.60, data: 0.05, testing: 0.10, risk: 0.05, dependencies: 0.05 },
+        'backend':    { complexity: 0.30, ui: 0.00, data: 0.45, testing: 0.10, risk: 0.10, dependencies: 0.05 },
+        'fullstack':  { complexity: 0.25, ui: 0.30, data: 0.25, testing: 0.10, risk: 0.05, dependencies: 0.05 },
+        'qa':         { complexity: 0.10, ui: 0.15, data: 0.05, testing: 0.55, risk: 0.10, dependencies: 0.05 },
+        'designer':   { complexity: 0.00, ui: 0.70, data: 0.00, testing: 0.05, risk: 0.05, dependencies: 0.20 },
+        'devops':     { complexity: 0.10, ui: 0.00, data: 0.20, testing: 0.10, risk: 0.20, dependencies: 0.40 },
+        'pm':         { complexity: 0.05, ui: 0.05, data: 0.05, testing: 0.05, risk: 0.30, dependencies: 0.50 }
+    };
+
+    const ROLES = Object.keys(RATE_CARD);
+
     // DOM references
     const resultTotal = document.getElementById('result-total');
     const fibValue = document.getElementById('fib-value');
@@ -54,6 +88,119 @@
     const storyNameInput = document.getElementById('story-name');
     const historyList = document.getElementById('history-list');
     const clearHistoryBtn = document.getElementById('clear-history');
+    const costTotalEl = document.getElementById('cost-total');
+    const costHoursEl = document.getElementById('cost-hours');
+    const costSquadSizeEl = document.getElementById('cost-squad-size');
+    const costBlendedRateEl = document.getElementById('cost-blended-rate');
+    const costBreakdownEl = document.getElementById('cost-breakdown');
+    const costOptimisticEl = document.getElementById('cost-optimistic');
+    const costLikelyEl = document.getElementById('cost-likely');
+    const costPessimisticEl = document.getElementById('cost-pessimistic');
+    const hoursPerSpSlider = document.getElementById('hours-per-sp');
+    const hoursPerSpValEl = document.getElementById('hours-per-sp-val');
+
+    // --- Squad helpers ---
+    function getSquad() {
+        const squad = {};
+        ROLES.forEach(role => {
+            const el = document.querySelector(`.stepper-val[data-role="${role}"]`);
+            squad[role] = el ? parseInt(el.textContent, 10) : 0;
+        });
+        return squad;
+    }
+
+    function getHoursPerSp() {
+        return parseInt(hoursPerSpSlider.value, 10) || 6;
+    }
+
+    function formatUsd(amount) {
+        return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    }
+
+    // Calculate per-role hours based on category scores and squad composition
+    function calculateRoleHours(categoryValues, squad, totalHours) {
+        const roleHours = {};
+        const totalCatScore = CATEGORIES.reduce((s, c) => s + (categoryValues[c] || 0), 0) || 1;
+
+        ROLES.forEach(role => {
+            if (squad[role] <= 0) {
+                roleHours[role] = 0;
+                return;
+            }
+            // Weighted relevance of this role based on category scores
+            let roleWeight = 0;
+            CATEGORIES.forEach(cat => {
+                const catProportion = (categoryValues[cat] || 0) / totalCatScore;
+                roleWeight += catProportion * (ROLE_ALLOCATION[role][cat] || 0);
+            });
+            roleHours[role] = totalHours * roleWeight * squad[role];
+        });
+
+        // Normalize so total role hours = totalHours (distribute proportionally)
+        const rawSum = ROLES.reduce((s, r) => s + roleHours[r], 0);
+        if (rawSum > 0) {
+            ROLES.forEach(role => {
+                roleHours[role] = (roleHours[role] / rawSum) * totalHours;
+            });
+        }
+
+        return roleHours;
+    }
+
+    function updateCostEstimate() {
+        const values = getValues();
+        const total = calculateTotal(values);
+        const fib = nearestFibonacci(total);
+        const hrsPerSp = getHoursPerSp();
+        const totalHours = fib * hrsPerSp;
+        const squad = getSquad();
+
+        const squadSize = ROLES.reduce((s, r) => s + squad[r], 0);
+        const roleHours = calculateRoleHours(values, squad, totalHours);
+
+        // Calculate cost
+        let totalCost = 0;
+        const roleCosts = {};
+        ROLES.forEach(role => {
+            const hrs = roleHours[role];
+            const cost = hrs * RATE_CARD[role].rate;
+            roleCosts[role] = { hours: hrs, cost: cost };
+            totalCost += cost;
+        });
+
+        // Blended rate
+        const blendedRate = totalHours > 0 ? totalCost / totalHours : 0;
+
+        // Update DOM
+        costTotalEl.textContent = formatUsd(Math.round(totalCost));
+        costTotalEl.style.transform = 'scale(1.05)';
+        setTimeout(() => { costTotalEl.style.transform = 'scale(1)'; }, 200);
+
+        costHoursEl.textContent = totalHours + ' hrs';
+        costSquadSizeEl.textContent = squadSize;
+        costBlendedRateEl.textContent = formatUsd(Math.round(blendedRate)) + '/hr';
+
+        // Per-role breakdown
+        let breakdownHtml = '<h4>Per-Role Breakdown</h4>';
+        ROLES.forEach(role => {
+            if (squad[role] <= 0) return;
+            const rc = roleCosts[role];
+            breakdownHtml += `
+                <div class="cost-role-row">
+                    <span class="cost-role-name">${RATE_CARD[role].label}</span>
+                    <span class="cost-role-detail">
+                        <span class="cost-role-hrs">${rc.hours.toFixed(1)} hrs</span>
+                        <span class="cost-role-amt">${formatUsd(Math.round(rc.cost))}</span>
+                    </span>
+                </div>`;
+        });
+        costBreakdownEl.innerHTML = breakdownHtml;
+
+        // Cost range
+        costOptimisticEl.textContent = formatUsd(Math.round(totalCost * 0.8));
+        costLikelyEl.textContent = formatUsd(Math.round(totalCost));
+        costPessimisticEl.textContent = formatUsd(Math.round(totalCost * 1.4));
+    }
 
     // Get current values from radio buttons
     function getValues() {
@@ -95,6 +242,9 @@
                 val.textContent = values[cat];
             }
         });
+
+        // Update cost estimate
+        updateCostEstimate();
     }
 
     // Set radio values programmatically
@@ -131,6 +281,15 @@
         setValues({ complexity: 3, ui: 2, data: 1, testing: 1, risk: 0, dependencies: 0 });
         // Clear active preset
         document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
+        // Reset squad
+        ROLES.forEach(role => {
+            const valEl = document.querySelector(`.stepper-val[data-role="${role}"]`);
+            if (valEl) valEl.textContent = DEFAULT_SQUAD[role];
+        });
+        // Reset hours per SP
+        hoursPerSpSlider.value = 6;
+        hoursPerSpValEl.textContent = '6 hrs';
+        updateCostEstimate();
     }
 
     // Listen for any radio change
@@ -155,6 +314,37 @@
                 setValues(preset);
             }
         });
+    });
+
+    // --- Squad stepper buttons ---
+    document.querySelectorAll('.stepper-plus').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const role = btn.getAttribute('data-role');
+            const valEl = document.querySelector(`.stepper-val[data-role="${role}"]`);
+            const current = parseInt(valEl.textContent, 10);
+            if (current < 10) {
+                valEl.textContent = current + 1;
+                updateCostEstimate();
+            }
+        });
+    });
+
+    document.querySelectorAll('.stepper-minus').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const role = btn.getAttribute('data-role');
+            const valEl = document.querySelector(`.stepper-val[data-role="${role}"]`);
+            const current = parseInt(valEl.textContent, 10);
+            if (current > 0) {
+                valEl.textContent = current - 1;
+                updateCostEstimate();
+            }
+        });
+    });
+
+    // Hours per story point slider
+    hoursPerSpSlider.addEventListener('input', () => {
+        hoursPerSpValEl.textContent = hoursPerSpSlider.value + ' hrs';
+        updateCostEstimate();
     });
 
     // Reset button

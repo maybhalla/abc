@@ -308,6 +308,103 @@
                         </div>
                     </div>
 
+                    <!-- 7. Squad Composition -->
+                    <div class="calc-card squad-card" data-category="squad">
+                        <div class="calc-card-header">
+                            <span class="calc-card-icon">&#128101;</span>
+                            <h3>Squad Composition</h3>
+                        </div>
+                        <p class="calc-card-desc">Configure your team to estimate effort distribution and cost. Adjust headcount for each role.</p>
+
+                        <div class="squad-config">
+                            <div class="squad-row squad-row-header">
+                                <span>Role</span>
+                                <span>Rate ($/hr)</span>
+                                <span>Headcount</span>
+                            </div>
+                            <div class="squad-row" data-role="tech-lead">
+                                <span class="squad-role-name">Tech Lead</span>
+                                <span class="squad-rate">$185</span>
+                                <div class="squad-stepper">
+                                    <button class="stepper-btn stepper-minus" data-role="tech-lead">-</button>
+                                    <span class="stepper-val" data-role="tech-lead">0</span>
+                                    <button class="stepper-btn stepper-plus" data-role="tech-lead">+</button>
+                                </div>
+                            </div>
+                            <div class="squad-row" data-role="frontend">
+                                <span class="squad-role-name">Frontend Developer</span>
+                                <span class="squad-rate">$135</span>
+                                <div class="squad-stepper">
+                                    <button class="stepper-btn stepper-minus" data-role="frontend">-</button>
+                                    <span class="stepper-val" data-role="frontend">1</span>
+                                    <button class="stepper-btn stepper-plus" data-role="frontend">+</button>
+                                </div>
+                            </div>
+                            <div class="squad-row" data-role="backend">
+                                <span class="squad-role-name">Backend Developer</span>
+                                <span class="squad-rate">$140</span>
+                                <div class="squad-stepper">
+                                    <button class="stepper-btn stepper-minus" data-role="backend">-</button>
+                                    <span class="stepper-val" data-role="backend">1</span>
+                                    <button class="stepper-btn stepper-plus" data-role="backend">+</button>
+                                </div>
+                            </div>
+                            <div class="squad-row" data-role="fullstack">
+                                <span class="squad-role-name">Full-Stack Developer</span>
+                                <span class="squad-rate">$150</span>
+                                <div class="squad-stepper">
+                                    <button class="stepper-btn stepper-minus" data-role="fullstack">-</button>
+                                    <span class="stepper-val" data-role="fullstack">0</span>
+                                    <button class="stepper-btn stepper-plus" data-role="fullstack">+</button>
+                                </div>
+                            </div>
+                            <div class="squad-row" data-role="qa">
+                                <span class="squad-role-name">QA Engineer</span>
+                                <span class="squad-rate">$110</span>
+                                <div class="squad-stepper">
+                                    <button class="stepper-btn stepper-minus" data-role="qa">-</button>
+                                    <span class="stepper-val" data-role="qa">1</span>
+                                    <button class="stepper-btn stepper-plus" data-role="qa">+</button>
+                                </div>
+                            </div>
+                            <div class="squad-row" data-role="designer">
+                                <span class="squad-role-name">UI/UX Designer</span>
+                                <span class="squad-rate">$120</span>
+                                <div class="squad-stepper">
+                                    <button class="stepper-btn stepper-minus" data-role="designer">-</button>
+                                    <span class="stepper-val" data-role="designer">0</span>
+                                    <button class="stepper-btn stepper-plus" data-role="designer">+</button>
+                                </div>
+                            </div>
+                            <div class="squad-row" data-role="devops">
+                                <span class="squad-role-name">DevOps Engineer</span>
+                                <span class="squad-rate">$155</span>
+                                <div class="squad-stepper">
+                                    <button class="stepper-btn stepper-minus" data-role="devops">-</button>
+                                    <span class="stepper-val" data-role="devops">0</span>
+                                    <button class="stepper-btn stepper-plus" data-role="devops">+</button>
+                                </div>
+                            </div>
+                            <div class="squad-row" data-role="pm">
+                                <span class="squad-role-name">Product / Scrum Master</span>
+                                <span class="squad-rate">$160</span>
+                                <div class="squad-stepper">
+                                    <button class="stepper-btn stepper-minus" data-role="pm">-</button>
+                                    <span class="stepper-val" data-role="pm">0</span>
+                                    <button class="stepper-btn stepper-plus" data-role="pm">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hours-per-sp">
+                            <label for="hours-per-sp">Hours per Story Point</label>
+                            <div class="hours-slider-wrap">
+                                <input type="range" id="hours-per-sp" min="2" max="16" value="6" step="1">
+                                <span class="hours-slider-val" id="hours-per-sp-val">6 hrs</span>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
 
                 <!-- Right: Results Panel -->
@@ -369,6 +466,43 @@
                             </div>
                         </div>
                         <button class="btn btn-outline calc-reset-btn" id="reset-btn">Reset All</button>
+                    </div>
+
+                    <!-- Cost Estimate -->
+                    <div class="cost-card">
+                        <h3>Cost Estimate (USD)</h3>
+                        <div class="cost-total" id="cost-total">$0</div>
+                        <div class="cost-meta">
+                            <div class="cost-meta-row">
+                                <span>Total Hours</span>
+                                <span class="cost-meta-val" id="cost-hours">0 hrs</span>
+                            </div>
+                            <div class="cost-meta-row">
+                                <span>Squad Size</span>
+                                <span class="cost-meta-val" id="cost-squad-size">3</span>
+                            </div>
+                            <div class="cost-meta-row">
+                                <span>Blended Rate</span>
+                                <span class="cost-meta-val" id="cost-blended-rate">$0/hr</span>
+                            </div>
+                        </div>
+                        <div class="cost-breakdown" id="cost-breakdown">
+                            <h4>Per-Role Breakdown</h4>
+                        </div>
+                        <div class="cost-range" id="cost-range">
+                            <div class="cost-range-row">
+                                <span>Optimistic (-20%)</span>
+                                <span class="cost-range-val" id="cost-optimistic">$0</span>
+                            </div>
+                            <div class="cost-range-row cost-range-likely">
+                                <span>Likely</span>
+                                <span class="cost-range-val" id="cost-likely">$0</span>
+                            </div>
+                            <div class="cost-range-row">
+                                <span>Pessimistic (+40%)</span>
+                                <span class="cost-range-val" id="cost-pessimistic">$0</span>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Use Case Presets -->
@@ -478,6 +612,132 @@
                     <div class="ref-points">21</div>
                     <div class="ref-size">XXL</div>
                     <p>Very large. Should likely be broken down into smaller stories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rate Card Section -->
+    <section class="ratecard-section">
+        <div class="container">
+            <h2 class="section-title">Sample Rate Card (USD)</h2>
+            <p class="section-subtitle">Industry-standard hourly rates used for cost estimation. Rates reflect US market averages for mid-to-senior level talent.</p>
+            <div class="ratecard-table-wrap">
+                <table class="ratecard-table">
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Hourly Rate</th>
+                            <th>Daily (8 hrs)</th>
+                            <th>Weekly (40 hrs)</th>
+                            <th>Typical Allocation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tech Lead</strong></td>
+                            <td>$185</td>
+                            <td>$1,480</td>
+                            <td>$7,400</td>
+                            <td>Architecture, code review, mentoring</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Frontend Developer</strong></td>
+                            <td>$135</td>
+                            <td>$1,080</td>
+                            <td>$5,400</td>
+                            <td>UI components, styling, client-side logic</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Backend Developer</strong></td>
+                            <td>$140</td>
+                            <td>$1,120</td>
+                            <td>$5,600</td>
+                            <td>APIs, services, database, server logic</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Full-Stack Developer</strong></td>
+                            <td>$150</td>
+                            <td>$1,200</td>
+                            <td>$6,000</td>
+                            <td>End-to-end feature development</td>
+                        </tr>
+                        <tr>
+                            <td><strong>QA Engineer</strong></td>
+                            <td>$110</td>
+                            <td>$880</td>
+                            <td>$4,400</td>
+                            <td>Test planning, automation, regression</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UI/UX Designer</strong></td>
+                            <td>$120</td>
+                            <td>$960</td>
+                            <td>$4,800</td>
+                            <td>Wireframes, prototypes, design systems</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DevOps Engineer</strong></td>
+                            <td>$155</td>
+                            <td>$1,240</td>
+                            <td>$6,200</td>
+                            <td>CI/CD, infrastructure, monitoring</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Product / Scrum Master</strong></td>
+                            <td>$160</td>
+                            <td>$1,280</td>
+                            <td>$6,400</td>
+                            <td>Planning, backlog, stakeholder mgmt</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ratecard-use-cases">
+                <h3>Cost by Use Case (Sample Estimates)</h3>
+                <div class="usecase-cost-grid">
+                    <div class="usecase-cost-card">
+                        <div class="usecase-cost-icon">&#128027;</div>
+                        <h4>Bug Fix</h4>
+                        <div class="usecase-cost-sp">3-5 SP</div>
+                        <div class="usecase-cost-range">$2,400 - $5,500</div>
+                        <p>1 backend dev + 1 QA, 18-30 hrs</p>
+                    </div>
+                    <div class="usecase-cost-card">
+                        <div class="usecase-cost-icon">&#127912;</div>
+                        <h4>UI Tweak</h4>
+                        <div class="usecase-cost-sp">1-2 SP</div>
+                        <div class="usecase-cost-range">$800 - $2,200</div>
+                        <p>1 frontend dev, 6-16 hrs</p>
+                    </div>
+                    <div class="usecase-cost-card">
+                        <div class="usecase-cost-icon">&#10024;</div>
+                        <h4>New Feature</h4>
+                        <div class="usecase-cost-sp">8-13 SP</div>
+                        <div class="usecase-cost-range">$12,000 - $28,000</div>
+                        <p>Full squad, 48-78 hrs</p>
+                    </div>
+                    <div class="usecase-cost-card">
+                        <div class="usecase-cost-icon">&#128268;</div>
+                        <h4>API Integration</h4>
+                        <div class="usecase-cost-sp">5-8 SP</div>
+                        <div class="usecase-cost-range">$5,500 - $14,000</div>
+                        <p>1 backend + 1 frontend + 1 QA, 30-48 hrs</p>
+                    </div>
+                    <div class="usecase-cost-card">
+                        <div class="usecase-cost-icon">&#128274;</div>
+                        <h4>Auth Flow</h4>
+                        <div class="usecase-cost-sp">8-13 SP</div>
+                        <div class="usecase-cost-range">$14,000 - $28,000</div>
+                        <p>Full squad + security review, 48-78 hrs</p>
+                    </div>
+                    <div class="usecase-cost-card">
+                        <div class="usecase-cost-icon">&#128640;</div>
+                        <h4>Data Migration</h4>
+                        <div class="usecase-cost-sp">13-21 SP</div>
+                        <div class="usecase-cost-range">$22,000 - $52,000</div>
+                        <p>Backend + DevOps + QA, 78-126 hrs</p>
+                    </div>
                 </div>
             </div>
         </div>
