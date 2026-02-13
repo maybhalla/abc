@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Point Calculator - ABC</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/calculator.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">ABC</a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="calculator.html" class="active">Calculator</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Calculator Hero -->
+    <section class="calc-hero">
+        <div class="container">
+            <h1 class="hero-title">Story Point <span class="highlight">Calculator</span></h1>
+            <p class="hero-subtitle">Estimate effort for your user stories by evaluating complexity across different use-case dimensions. Select the factors that apply and get an instant story point estimate.</p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section">
+        <div class="container">
+            <div class="calc-layout">
+                <!-- Left: Use Case Categories -->
+                <div class="calc-categories">
+
+                    <!-- 1. Complexity -->
+                    <div class="calc-card" data-category="complexity">
+                        <div class="calc-card-header">
+                            <span class="calc-card-icon">&#129513;</span>
+                            <h3>Complexity</h3>
+                        </div>
+                        <p class="calc-card-desc">How complex is the logic, algorithms, or business rules involved?</p>
+                        <div class="calc-options">
+                            <label class="calc-option">
+                                <input type="radio" name="complexity" value="1">
+                                <span class="option-content">
+                                    <span class="option-label">Trivial</span>
+                                    <span class="option-detail">Simple CRUD, no logic</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="complexity" value="2">
+                                <span class="option-content">
+                                    <span class="option-label">Low</span>
+                                    <span class="option-detail">Basic conditionals, simple validation</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="complexity" value="3" checked>
+                                <span class="option-content">
+                                    <span class="option-label">Moderate</span>
+                                    <span class="option-detail">Multiple conditions, state management</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="complexity" value="5">
+                                <span class="option-content">
+                                    <span class="option-label">High</span>
+                                    <span class="option-detail">Complex algorithms, multi-step workflows</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="complexity" value="8">
+                                <span class="option-content">
+                                    <span class="option-label">Very High</span>
+                                    <span class="option-detail">Advanced logic, real-time processing</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. UI/UX Effort -->
+                    <div class="calc-card" data-category="ui">
+                        <div class="calc-card-header">
+                            <span class="calc-card-icon">&#127912;</span>
+                            <h3>UI / UX Effort</h3>
+                        </div>
+                        <p class="calc-card-desc">How much front-end design, layout, and interaction work is required?</p>
+                        <div class="calc-options">
+                            <label class="calc-option">
+                                <input type="radio" name="ui" value="0">
+                                <span class="option-content">
+                                    <span class="option-label">None</span>
+                                    <span class="option-detail">Backend-only, no UI changes</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="ui" value="1">
+                                <span class="option-content">
+                                    <span class="option-label">Minor</span>
+                                    <span class="option-detail">Small text/style tweaks</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="ui" value="2" checked>
+                                <span class="option-content">
+                                    <span class="option-label">Moderate</span>
+                                    <span class="option-detail">New component or form</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="ui" value="4">
+                                <span class="option-content">
+                                    <span class="option-label">Significant</span>
+                                    <span class="option-detail">New page, responsive layouts</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="ui" value="6">
+                                <span class="option-content">
+                                    <span class="option-label">Major</span>
+                                    <span class="option-detail">Complex animations, drag-and-drop, charts</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 3. Data & Integration -->
+                    <div class="calc-card" data-category="data">
+                        <div class="calc-card-header">
+                            <span class="calc-card-icon">&#128450;</span>
+                            <h3>Data & Integration</h3>
+                        </div>
+                        <p class="calc-card-desc">How many data sources, APIs, or integrations are involved?</p>
+                        <div class="calc-options">
+                            <label class="calc-option">
+                                <input type="radio" name="data" value="0">
+                                <span class="option-content">
+                                    <span class="option-label">None</span>
+                                    <span class="option-detail">Static data, no APIs</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="data" value="1" checked>
+                                <span class="option-content">
+                                    <span class="option-label">Single API</span>
+                                    <span class="option-detail">One endpoint, simple request/response</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="data" value="3">
+                                <span class="option-content">
+                                    <span class="option-label">Multiple APIs</span>
+                                    <span class="option-detail">Several endpoints, data joining</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="data" value="5">
+                                <span class="option-content">
+                                    <span class="option-label">External Systems</span>
+                                    <span class="option-detail">Third-party services, webhooks, OAuth</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="data" value="8">
+                                <span class="option-content">
+                                    <span class="option-label">Complex Pipeline</span>
+                                    <span class="option-detail">ETL, event-driven, multi-system sync</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 4. Testing Requirements -->
+                    <div class="calc-card" data-category="testing">
+                        <div class="calc-card-header">
+                            <span class="calc-card-icon">&#9989;</span>
+                            <h3>Testing Requirements</h3>
+                        </div>
+                        <p class="calc-card-desc">What level of testing is needed to ensure quality?</p>
+                        <div class="calc-options">
+                            <label class="calc-option">
+                                <input type="radio" name="testing" value="0">
+                                <span class="option-content">
+                                    <span class="option-label">Minimal</span>
+                                    <span class="option-detail">Quick smoke test is sufficient</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="testing" value="1" checked>
+                                <span class="option-content">
+                                    <span class="option-label">Unit Tests</span>
+                                    <span class="option-detail">Standard unit test coverage</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="testing" value="2">
+                                <span class="option-content">
+                                    <span class="option-label">Integration</span>
+                                    <span class="option-detail">Unit + integration tests</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="testing" value="4">
+                                <span class="option-content">
+                                    <span class="option-label">End-to-End</span>
+                                    <span class="option-detail">Full E2E, cross-browser, accessibility</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="testing" value="6">
+                                <span class="option-content">
+                                    <span class="option-label">Comprehensive</span>
+                                    <span class="option-detail">Performance, security, load testing</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 5. Uncertainty / Risk -->
+                    <div class="calc-card" data-category="risk">
+                        <div class="calc-card-header">
+                            <span class="calc-card-icon">&#9888;&#65039;</span>
+                            <h3>Uncertainty / Risk</h3>
+                        </div>
+                        <p class="calc-card-desc">How much unknowns, dependencies, or risk does this story carry?</p>
+                        <div class="calc-options">
+                            <label class="calc-option">
+                                <input type="radio" name="risk" value="0" checked>
+                                <span class="option-content">
+                                    <span class="option-label">Well-Defined</span>
+                                    <span class="option-detail">Clear requirements, known solution</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="risk" value="1">
+                                <span class="option-content">
+                                    <span class="option-label">Some Unknowns</span>
+                                    <span class="option-detail">Minor ambiguity, might need spike</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="risk" value="3">
+                                <span class="option-content">
+                                    <span class="option-label">Moderate Risk</span>
+                                    <span class="option-detail">New tech, unclear dependencies</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="risk" value="5">
+                                <span class="option-content">
+                                    <span class="option-label">High Risk</span>
+                                    <span class="option-detail">Major unknowns, external blockers</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="risk" value="8">
+                                <span class="option-content">
+                                    <span class="option-label">Very High Risk</span>
+                                    <span class="option-detail">Research-level, experimental, uncharted</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 6. Dependencies & Coordination -->
+                    <div class="calc-card" data-category="dependencies">
+                        <div class="calc-card-header">
+                            <span class="calc-card-icon">&#128279;</span>
+                            <h3>Dependencies & Coordination</h3>
+                        </div>
+                        <p class="calc-card-desc">How many teams, services, or people need to coordinate?</p>
+                        <div class="calc-options">
+                            <label class="calc-option">
+                                <input type="radio" name="dependencies" value="0" checked>
+                                <span class="option-content">
+                                    <span class="option-label">Self-Contained</span>
+                                    <span class="option-detail">No cross-team dependency</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="dependencies" value="1">
+                                <span class="option-content">
+                                    <span class="option-label">One Team</span>
+                                    <span class="option-detail">Needs input from one other team</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="dependencies" value="2">
+                                <span class="option-content">
+                                    <span class="option-label">Multi-Team</span>
+                                    <span class="option-detail">2-3 teams need to align</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="dependencies" value="4">
+                                <span class="option-content">
+                                    <span class="option-label">Cross-Org</span>
+                                    <span class="option-detail">Multiple orgs, vendor coordination</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right: Results Panel -->
+                <div class="calc-results">
+                    <div class="results-card">
+                        <h3>Estimated Story Points</h3>
+                        <div class="result-total" id="result-total">7</div>
+                        <div class="result-fibonacci" id="result-fibonacci">
+                            <span class="fib-label">Nearest Fibonacci</span>
+                            <span class="fib-value" id="fib-value">8</span>
+                        </div>
+                        <div class="result-tshirt" id="result-tshirt">
+                            <span class="tshirt-label">T-Shirt Size</span>
+                            <span class="tshirt-value" id="tshirt-value">M</span>
+                        </div>
+                        <div class="result-breakdown" id="result-breakdown">
+                            <h4>Breakdown</h4>
+                            <div class="breakdown-row">
+                                <span>Complexity</span>
+                                <div class="breakdown-bar-wrap">
+                                    <div class="breakdown-bar" data-cat="complexity" style="width: 37.5%"></div>
+                                </div>
+                                <span class="breakdown-val" data-cat="complexity">3</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>UI / UX</span>
+                                <div class="breakdown-bar-wrap">
+                                    <div class="breakdown-bar" data-cat="ui" style="width: 25%"></div>
+                                </div>
+                                <span class="breakdown-val" data-cat="ui">2</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Data & Integration</span>
+                                <div class="breakdown-bar-wrap">
+                                    <div class="breakdown-bar" data-cat="data" style="width: 12.5%"></div>
+                                </div>
+                                <span class="breakdown-val" data-cat="data">1</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Testing</span>
+                                <div class="breakdown-bar-wrap">
+                                    <div class="breakdown-bar" data-cat="testing" style="width: 12.5%"></div>
+                                </div>
+                                <span class="breakdown-val" data-cat="testing">1</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Risk</span>
+                                <div class="breakdown-bar-wrap">
+                                    <div class="breakdown-bar" data-cat="risk" style="width: 0%"></div>
+                                </div>
+                                <span class="breakdown-val" data-cat="risk">0</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Dependencies</span>
+                                <div class="breakdown-bar-wrap">
+                                    <div class="breakdown-bar" data-cat="dependencies" style="width: 0%"></div>
+                                </div>
+                                <span class="breakdown-val" data-cat="dependencies">0</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline calc-reset-btn" id="reset-btn">Reset All</button>
+                    </div>
+
+                    <!-- Use Case Presets -->
+                    <div class="presets-card">
+                        <h3>Quick Presets</h3>
+                        <p class="presets-desc">Load common use-case scenarios to start from.</p>
+                        <div class="presets-grid">
+                            <button class="preset-btn" data-preset="bugfix">
+                                <span class="preset-icon">&#128027;</span>
+                                <span class="preset-name">Bug Fix</span>
+                                <span class="preset-pts">3-5 pts</span>
+                            </button>
+                            <button class="preset-btn" data-preset="ui-tweak">
+                                <span class="preset-icon">&#127912;</span>
+                                <span class="preset-name">UI Tweak</span>
+                                <span class="preset-pts">1-2 pts</span>
+                            </button>
+                            <button class="preset-btn" data-preset="new-feature">
+                                <span class="preset-icon">&#10024;</span>
+                                <span class="preset-name">New Feature</span>
+                                <span class="preset-pts">8-13 pts</span>
+                            </button>
+                            <button class="preset-btn" data-preset="api-integration">
+                                <span class="preset-icon">&#128268;</span>
+                                <span class="preset-name">API Integration</span>
+                                <span class="preset-pts">5-8 pts</span>
+                            </button>
+                            <button class="preset-btn" data-preset="refactor">
+                                <span class="preset-icon">&#9881;</span>
+                                <span class="preset-name">Refactor</span>
+                                <span class="preset-pts">3-8 pts</span>
+                            </button>
+                            <button class="preset-btn" data-preset="migration">
+                                <span class="preset-icon">&#128640;</span>
+                                <span class="preset-name">Data Migration</span>
+                                <span class="preset-pts">13-21 pts</span>
+                            </button>
+                            <button class="preset-btn" data-preset="auth-flow">
+                                <span class="preset-icon">&#128274;</span>
+                                <span class="preset-name">Auth Flow</span>
+                                <span class="preset-pts">8-13 pts</span>
+                            </button>
+                            <button class="preset-btn" data-preset="spike">
+                                <span class="preset-icon">&#128300;</span>
+                                <span class="preset-name">Research Spike</span>
+                                <span class="preset-pts">3-5 pts</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- History Log -->
+                    <div class="history-card">
+                        <div class="history-header">
+                            <h3>Estimation History</h3>
+                            <button class="history-clear-btn" id="clear-history">Clear</button>
+                        </div>
+                        <div class="history-list" id="history-list">
+                            <p class="history-empty">No estimates saved yet. Click "Save Estimate" to log one.</p>
+                        </div>
+                        <div class="history-actions">
+                            <input type="text" class="history-name-input" id="story-name" placeholder="Story name (optional)">
+                            <button class="btn btn-primary save-btn" id="save-btn">Save Estimate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reference Guide -->
+    <section class="reference-section">
+        <div class="container">
+            <h2 class="section-title">Story Points Reference</h2>
+            <p class="section-subtitle">A quick guide to understanding story point values and t-shirt sizes</p>
+            <div class="reference-grid">
+                <div class="ref-card">
+                    <div class="ref-points">1</div>
+                    <div class="ref-size">XS</div>
+                    <p>Trivial change. Config update, copy fix, one-line change.</p>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-points">2</div>
+                    <div class="ref-size">XS</div>
+                    <p>Small, well-understood task. Simple UI tweak, basic validation.</p>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-points">3</div>
+                    <div class="ref-size">S</div>
+                    <p>Small feature or bug fix with clear scope and minor testing.</p>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-points">5</div>
+                    <div class="ref-size">M</div>
+                    <p>Moderate effort. New component, API endpoint, or workflow step.</p>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-points">8</div>
+                    <div class="ref-size">L</div>
+                    <p>Significant work. Full feature with UI, logic, tests, and integration.</p>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-points">13</div>
+                    <div class="ref-size">XL</div>
+                    <p>Large story. Multi-component feature, complex data flows.</p>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-points">21</div>
+                    <div class="ref-size">XXL</div>
+                    <p>Very large. Should likely be broken down into smaller stories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">ABC</a>
+                    <p>Building modern web experiences with care and precision.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="calculator.html">Story Point Calculator</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ABC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/calculator.js"></script>
+</body>
+</html>
