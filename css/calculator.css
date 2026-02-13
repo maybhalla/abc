@@ -513,11 +513,48 @@
     color: var(--color-text);
 }
 
-.squad-rate {
+.squad-rate-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.rate-prefix {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.squad-rate-input {
+    width: 58px;
+    padding: 4px 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    font-family: var(--font-sans);
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--color-primary);
     text-align: center;
+    background: var(--color-bg);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    -moz-appearance: textfield;
+}
+
+.squad-rate-input::-webkit-outer-spin-button,
+.squad-rate-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.squad-rate-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.squad-rate-input:hover {
+    border-color: var(--color-primary);
 }
 
 .squad-stepper {
@@ -807,6 +844,53 @@
 .ratecard-table td:nth-child(4) {
     font-weight: 600;
     color: var(--color-primary);
+}
+
+.rc-rate-cell {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.rc-rate-input {
+    width: 64px;
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-align: center;
+    background: var(--color-bg);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    -moz-appearance: textfield;
+}
+
+.rc-rate-input::-webkit-outer-spin-button,
+.rc-rate-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.rc-rate-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.rc-rate-input:hover {
+    border-color: var(--color-primary);
+}
+
+.rc-rate-cell .rate-prefix {
+    font-size: 0.9rem;
+}
+
+.ratecard-actions {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 40px;
 }
 
 .ratecard-use-cases {

@@ -45,17 +45,23 @@
         'spike': { complexity: 2, ui: 0, data: 1, testing: 0, risk: 5, dependencies: 0 }
     };
 
-    // --- Rate Card (USD/hr) ---
+    // --- Rate Card (USD/hr) - defaults and labels ---
     const RATE_CARD = {
-        'tech-lead':  { label: 'Tech Lead',              rate: 185 },
-        'frontend':   { label: 'Frontend Developer',     rate: 135 },
-        'backend':    { label: 'Backend Developer',      rate: 140 },
-        'fullstack':  { label: 'Full-Stack Developer',   rate: 150 },
-        'qa':         { label: 'QA Engineer',             rate: 110 },
-        'designer':   { label: 'UI/UX Designer',          rate: 120 },
-        'devops':     { label: 'DevOps Engineer',          rate: 155 },
-        'pm':         { label: 'Product / Scrum Master',   rate: 160 }
+        'tech-lead':  { label: 'Tech Lead',              defaultRate: 185 },
+        'frontend':   { label: 'Frontend Developer',     defaultRate: 135 },
+        'backend':    { label: 'Backend Developer',      defaultRate: 140 },
+        'fullstack':  { label: 'Full-Stack Developer',   defaultRate: 150 },
+        'qa':         { label: 'QA Engineer',             defaultRate: 110 },
+        'designer':   { label: 'UI/UX Designer',          defaultRate: 120 },
+        'devops':     { label: 'DevOps Engineer',          defaultRate: 155 },
+        'pm':         { label: 'Product / Scrum Master',   defaultRate: 160 }
     };
+
+    // Read live rate from squad input for a given role
+    function getRateForRole(role) {
+        const input = document.querySelector(`.squad-rate-input[data-role="${role}"]`);
+        return input ? (parseFloat(input.value) || 0) : (RATE_CARD[role].defaultRate || 0);
+    }
 
     // Default squad headcounts
     const DEFAULT_SQUAD = {
@@ -158,12 +164,12 @@
         const squadSize = ROLES.reduce((s, r) => s + squad[r], 0);
         const roleHours = calculateRoleHours(values, squad, totalHours);
 
-        // Calculate cost
+        // Calculate cost using live rates
         let totalCost = 0;
         const roleCosts = {};
         ROLES.forEach(role => {
             const hrs = roleHours[role];
-            const cost = hrs * RATE_CARD[role].rate;
+            const cost = hrs * getRateForRole(role);
             roleCosts[role] = { hours: hrs, cost: cost };
             totalCost += cost;
         });
@@ -286,6 +292,15 @@
             const valEl = document.querySelector(`.stepper-val[data-role="${role}"]`);
             if (valEl) valEl.textContent = DEFAULT_SQUAD[role];
         });
+        // Reset rates to defaults
+        ROLES.forEach(role => {
+            const defaultRate = RATE_CARD[role].defaultRate;
+            const sqInput = document.querySelector(`.squad-rate-input[data-role="${role}"]`);
+            const rcInput = document.querySelector(`.rc-rate-input[data-role="${role}"]`);
+            if (sqInput) sqInput.value = defaultRate;
+            if (rcInput) rcInput.value = defaultRate;
+            updateDailyWeekly(role, defaultRate);
+        });
         // Reset hours per SP
         hoursPerSpSlider.value = 6;
         hoursPerSpValEl.textContent = '6 hrs';
@@ -346,6 +361,69 @@
         hoursPerSpValEl.textContent = hoursPerSpSlider.value + ' hrs';
         updateCostEstimate();
     });
+
+    // --- Configurable Rate Card ---
+    // Sync: squad rate input -> rate card table input, update daily/weekly
+    function syncRateFromSquad(role, rate) {
+        const rcInput = document.querySelector(`.rc-rate-input[data-role="${role}"]`);
+        if (rcInput && parseFloat(rcInput.value) !== rate) {
+            rcInput.value = rate;
+        }
+        updateDailyWeekly(role, rate);
+    }
+
+    // Sync: rate card table input -> squad rate input, update daily/weekly
+    function syncRateFromTable(role, rate) {
+        const sqInput = document.querySelector(`.squad-rate-input[data-role="${role}"]`);
+        if (sqInput && parseFloat(sqInput.value) !== rate) {
+            sqInput.value = rate;
+        }
+        updateDailyWeekly(role, rate);
+    }
+
+    // Update daily & weekly columns in rate card table
+    function updateDailyWeekly(role, rate) {
+        const daily = document.querySelector(`.rc-daily[data-role="${role}"]`);
+        const weekly = document.querySelector(`.rc-weekly[data-role="${role}"]`);
+        if (daily) daily.textContent = formatUsd(Math.round(rate * 8));
+        if (weekly) weekly.textContent = formatUsd(Math.round(rate * 40));
+    }
+
+    // Squad rate input change listeners
+    document.querySelectorAll('.squad-rate-input').forEach(input => {
+        input.addEventListener('input', () => {
+            const role = input.getAttribute('data-role');
+            const rate = parseFloat(input.value) || 0;
+            syncRateFromSquad(role, rate);
+            updateCostEstimate();
+        });
+    });
+
+    // Rate card table input change listeners
+    document.querySelectorAll('.rc-rate-input').forEach(input => {
+        input.addEventListener('input', () => {
+            const role = input.getAttribute('data-role');
+            const rate = parseFloat(input.value) || 0;
+            syncRateFromTable(role, rate);
+            updateCostEstimate();
+        });
+    });
+
+    // Reset rates to defaults
+    const resetRatesBtn = document.getElementById('reset-rates-btn');
+    if (resetRatesBtn) {
+        resetRatesBtn.addEventListener('click', () => {
+            ROLES.forEach(role => {
+                const defaultRate = RATE_CARD[role].defaultRate;
+                const sqInput = document.querySelector(`.squad-rate-input[data-role="${role}"]`);
+                const rcInput = document.querySelector(`.rc-rate-input[data-role="${role}"]`);
+                if (sqInput) sqInput.value = defaultRate;
+                if (rcInput) rcInput.value = defaultRate;
+                updateDailyWeekly(role, defaultRate);
+            });
+            updateCostEstimate();
+        });
+    }
 
     // Reset button
     resetBtn.addEventListener('click', resetAll);

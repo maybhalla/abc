@@ -324,7 +324,7 @@
                             </div>
                             <div class="squad-row" data-role="tech-lead">
                                 <span class="squad-role-name">Tech Lead</span>
-                                <span class="squad-rate">$185</span>
+                                <div class="squad-rate-wrap"><span class="rate-prefix">$</span><input class="squad-rate-input" data-role="tech-lead" type="number" value="185" min="0" max="999" step="5"></div>
                                 <div class="squad-stepper">
                                     <button class="stepper-btn stepper-minus" data-role="tech-lead">-</button>
                                     <span class="stepper-val" data-role="tech-lead">0</span>
@@ -333,7 +333,7 @@
                             </div>
                             <div class="squad-row" data-role="frontend">
                                 <span class="squad-role-name">Frontend Developer</span>
-                                <span class="squad-rate">$135</span>
+                                <div class="squad-rate-wrap"><span class="rate-prefix">$</span><input class="squad-rate-input" data-role="frontend" type="number" value="135" min="0" max="999" step="5"></div>
                                 <div class="squad-stepper">
                                     <button class="stepper-btn stepper-minus" data-role="frontend">-</button>
                                     <span class="stepper-val" data-role="frontend">1</span>
@@ -342,7 +342,7 @@
                             </div>
                             <div class="squad-row" data-role="backend">
                                 <span class="squad-role-name">Backend Developer</span>
-                                <span class="squad-rate">$140</span>
+                                <div class="squad-rate-wrap"><span class="rate-prefix">$</span><input class="squad-rate-input" data-role="backend" type="number" value="140" min="0" max="999" step="5"></div>
                                 <div class="squad-stepper">
                                     <button class="stepper-btn stepper-minus" data-role="backend">-</button>
                                     <span class="stepper-val" data-role="backend">1</span>
@@ -351,7 +351,7 @@
                             </div>
                             <div class="squad-row" data-role="fullstack">
                                 <span class="squad-role-name">Full-Stack Developer</span>
-                                <span class="squad-rate">$150</span>
+                                <div class="squad-rate-wrap"><span class="rate-prefix">$</span><input class="squad-rate-input" data-role="fullstack" type="number" value="150" min="0" max="999" step="5"></div>
                                 <div class="squad-stepper">
                                     <button class="stepper-btn stepper-minus" data-role="fullstack">-</button>
                                     <span class="stepper-val" data-role="fullstack">0</span>
@@ -360,7 +360,7 @@
                             </div>
                             <div class="squad-row" data-role="qa">
                                 <span class="squad-role-name">QA Engineer</span>
-                                <span class="squad-rate">$110</span>
+                                <div class="squad-rate-wrap"><span class="rate-prefix">$</span><input class="squad-rate-input" data-role="qa" type="number" value="110" min="0" max="999" step="5"></div>
                                 <div class="squad-stepper">
                                     <button class="stepper-btn stepper-minus" data-role="qa">-</button>
                                     <span class="stepper-val" data-role="qa">1</span>
@@ -369,7 +369,7 @@
                             </div>
                             <div class="squad-row" data-role="designer">
                                 <span class="squad-role-name">UI/UX Designer</span>
-                                <span class="squad-rate">$120</span>
+                                <div class="squad-rate-wrap"><span class="rate-prefix">$</span><input class="squad-rate-input" data-role="designer" type="number" value="120" min="0" max="999" step="5"></div>
                                 <div class="squad-stepper">
                                     <button class="stepper-btn stepper-minus" data-role="designer">-</button>
                                     <span class="stepper-val" data-role="designer">0</span>
@@ -378,7 +378,7 @@
                             </div>
                             <div class="squad-row" data-role="devops">
                                 <span class="squad-role-name">DevOps Engineer</span>
-                                <span class="squad-rate">$155</span>
+                                <div class="squad-rate-wrap"><span class="rate-prefix">$</span><input class="squad-rate-input" data-role="devops" type="number" value="155" min="0" max="999" step="5"></div>
                                 <div class="squad-stepper">
                                     <button class="stepper-btn stepper-minus" data-role="devops">-</button>
                                     <span class="stepper-val" data-role="devops">0</span>
@@ -387,7 +387,7 @@
                             </div>
                             <div class="squad-row" data-role="pm">
                                 <span class="squad-role-name">Product / Scrum Master</span>
-                                <span class="squad-rate">$160</span>
+                                <div class="squad-rate-wrap"><span class="rate-prefix">$</span><input class="squad-rate-input" data-role="pm" type="number" value="160" min="0" max="999" step="5"></div>
                                 <div class="squad-stepper">
                                     <button class="stepper-btn stepper-minus" data-role="pm">-</button>
                                     <span class="stepper-val" data-role="pm">0</span>
@@ -620,8 +620,8 @@
     <!-- Rate Card Section -->
     <section class="ratecard-section">
         <div class="container">
-            <h2 class="section-title">Sample Rate Card (USD)</h2>
-            <p class="section-subtitle">Industry-standard hourly rates used for cost estimation. Rates reflect US market averages for mid-to-senior level talent.</p>
+            <h2 class="section-title">Configurable Rate Card (USD)</h2>
+            <p class="section-subtitle">Edit hourly rates below to match your team's actual costs. Changes sync with the calculator above in real time.</p>
             <div class="ratecard-table-wrap">
                 <table class="ratecard-table">
                     <thead>
@@ -634,64 +634,67 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr data-role="tech-lead">
                             <td><strong>Tech Lead</strong></td>
-                            <td>$185</td>
-                            <td>$1,480</td>
-                            <td>$7,400</td>
+                            <td class="rc-rate-cell"><span class="rate-prefix">$</span><input class="rc-rate-input" data-role="tech-lead" type="number" value="185" min="0" max="999" step="5"></td>
+                            <td class="rc-daily" data-role="tech-lead">$1,480</td>
+                            <td class="rc-weekly" data-role="tech-lead">$7,400</td>
                             <td>Architecture, code review, mentoring</td>
                         </tr>
-                        <tr>
+                        <tr data-role="frontend">
                             <td><strong>Frontend Developer</strong></td>
-                            <td>$135</td>
-                            <td>$1,080</td>
-                            <td>$5,400</td>
+                            <td class="rc-rate-cell"><span class="rate-prefix">$</span><input class="rc-rate-input" data-role="frontend" type="number" value="135" min="0" max="999" step="5"></td>
+                            <td class="rc-daily" data-role="frontend">$1,080</td>
+                            <td class="rc-weekly" data-role="frontend">$5,400</td>
                             <td>UI components, styling, client-side logic</td>
                         </tr>
-                        <tr>
+                        <tr data-role="backend">
                             <td><strong>Backend Developer</strong></td>
-                            <td>$140</td>
-                            <td>$1,120</td>
-                            <td>$5,600</td>
+                            <td class="rc-rate-cell"><span class="rate-prefix">$</span><input class="rc-rate-input" data-role="backend" type="number" value="140" min="0" max="999" step="5"></td>
+                            <td class="rc-daily" data-role="backend">$1,120</td>
+                            <td class="rc-weekly" data-role="backend">$5,600</td>
                             <td>APIs, services, database, server logic</td>
                         </tr>
-                        <tr>
+                        <tr data-role="fullstack">
                             <td><strong>Full-Stack Developer</strong></td>
-                            <td>$150</td>
-                            <td>$1,200</td>
-                            <td>$6,000</td>
+                            <td class="rc-rate-cell"><span class="rate-prefix">$</span><input class="rc-rate-input" data-role="fullstack" type="number" value="150" min="0" max="999" step="5"></td>
+                            <td class="rc-daily" data-role="fullstack">$1,200</td>
+                            <td class="rc-weekly" data-role="fullstack">$6,000</td>
                             <td>End-to-end feature development</td>
                         </tr>
-                        <tr>
+                        <tr data-role="qa">
                             <td><strong>QA Engineer</strong></td>
-                            <td>$110</td>
-                            <td>$880</td>
-                            <td>$4,400</td>
+                            <td class="rc-rate-cell"><span class="rate-prefix">$</span><input class="rc-rate-input" data-role="qa" type="number" value="110" min="0" max="999" step="5"></td>
+                            <td class="rc-daily" data-role="qa">$880</td>
+                            <td class="rc-weekly" data-role="qa">$4,400</td>
                             <td>Test planning, automation, regression</td>
                         </tr>
-                        <tr>
+                        <tr data-role="designer">
                             <td><strong>UI/UX Designer</strong></td>
-                            <td>$120</td>
-                            <td>$960</td>
-                            <td>$4,800</td>
+                            <td class="rc-rate-cell"><span class="rate-prefix">$</span><input class="rc-rate-input" data-role="designer" type="number" value="120" min="0" max="999" step="5"></td>
+                            <td class="rc-daily" data-role="designer">$960</td>
+                            <td class="rc-weekly" data-role="designer">$4,800</td>
                             <td>Wireframes, prototypes, design systems</td>
                         </tr>
-                        <tr>
+                        <tr data-role="devops">
                             <td><strong>DevOps Engineer</strong></td>
-                            <td>$155</td>
-                            <td>$1,240</td>
-                            <td>$6,200</td>
+                            <td class="rc-rate-cell"><span class="rate-prefix">$</span><input class="rc-rate-input" data-role="devops" type="number" value="155" min="0" max="999" step="5"></td>
+                            <td class="rc-daily" data-role="devops">$1,240</td>
+                            <td class="rc-weekly" data-role="devops">$6,200</td>
                             <td>CI/CD, infrastructure, monitoring</td>
                         </tr>
-                        <tr>
+                        <tr data-role="pm">
                             <td><strong>Product / Scrum Master</strong></td>
-                            <td>$160</td>
-                            <td>$1,280</td>
-                            <td>$6,400</td>
+                            <td class="rc-rate-cell"><span class="rate-prefix">$</span><input class="rc-rate-input" data-role="pm" type="number" value="160" min="0" max="999" step="5"></td>
+                            <td class="rc-daily" data-role="pm">$1,280</td>
+                            <td class="rc-weekly" data-role="pm">$6,400</td>
                             <td>Planning, backlog, stakeholder mgmt</td>
                         </tr>
                     </tbody>
                 </table>
+            </div>
+            <div class="ratecard-actions">
+                <button class="btn btn-outline" id="reset-rates-btn">Reset to Defaults</button>
             </div>
             <div class="ratecard-use-cases">
                 <h3>Cost by Use Case (Sample Estimates)</h3>
