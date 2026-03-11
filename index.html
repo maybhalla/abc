@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ABC - Welcome</title>
+    <title>Portfolio - Full Stack Developer</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="container nav-container">
-            <a href="#" class="logo">ABC</a>
+            <a href="#" class="logo">Portfolio</a>
             <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
                 <span></span>
                 <span></span>
@@ -18,8 +18,9 @@
             </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="#home">Home</a></li>
-                <li><a href="#features">Features</a></li>
                 <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="calculator.html">SP Calculator</a></li>
             </ul>
@@ -29,51 +30,18 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container">
-            <h1 class="hero-title">Welcome to <span class="highlight">ABC</span></h1>
-            <p class="hero-subtitle">Building something great starts here. We craft modern solutions with clean design and powerful functionality.</p>
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-title">Alex Johnson</h1>
+            <p class="hero-role">Full Stack Developer</p>
+            <p class="hero-subtitle">I build modern, performant web applications with clean code and thoughtful design. Passionate about turning ideas into polished digital experiences.</p>
             <div class="hero-buttons">
-                <a href="#features" class="btn btn-primary">Explore Features</a>
+                <a href="#projects" class="btn btn-primary">View My Work</a>
                 <a href="#contact" class="btn btn-outline">Get in Touch</a>
             </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="container">
-            <h2 class="section-title">Features</h2>
-            <p class="section-subtitle">Everything you need to get started</p>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">&#9889;</div>
-                    <h3>Fast Performance</h3>
-                    <p>Optimized for speed with lightweight code and efficient rendering for the best user experience.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">&#9998;</div>
-                    <h3>Clean Design</h3>
-                    <p>Thoughtfully designed with attention to detail, typography, and visual hierarchy.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">&#128241;</div>
-                    <h3>Fully Responsive</h3>
-                    <p>Looks great on every device, from mobile phones to widescreen desktop monitors.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">&#128274;</div>
-                    <h3>Secure & Reliable</h3>
-                    <p>Built with security best practices and reliable architecture you can count on.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">&#9881;</div>
-                    <h3>Easy to Customize</h3>
-                    <p>Well-organized code that's simple to modify and extend to fit your needs.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">&#127760;</div>
-                    <h3>SEO Friendly</h3>
-                    <p>Semantic HTML and structured content that search engines understand and rank well.</p>
-                </div>
+            <div class="hero-social">
+                <a href="#" class="social-link" aria-label="GitHub">GH</a>
+                <a href="#" class="social-link" aria-label="LinkedIn">LI</a>
+                <a href="#" class="social-link" aria-label="Twitter">TW</a>
             </div>
         </div>
     </section>
@@ -81,25 +49,157 @@
     <!-- About Section -->
     <section class="about" id="about">
         <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">A bit about my background and what drives me</p>
             <div class="about-content">
                 <div class="about-text">
-                    <h2 class="section-title">About Us</h2>
-                    <p>We are a team passionate about creating exceptional digital experiences. Our focus is on delivering clean, performant, and user-friendly solutions that make a real difference.</p>
-                    <p>With a commitment to quality and innovation, we build products that stand out. Whether it's a simple landing page or a complex web application, we bring the same level of care and expertise to every project.</p>
+                    <p>I'm a full stack developer with 5+ years of experience building web applications. I specialize in JavaScript/TypeScript ecosystems, working with React, Node.js, and modern cloud infrastructure.</p>
+                    <p>I care deeply about writing maintainable code, creating intuitive user interfaces, and solving complex problems with simple solutions. When I'm not coding, you'll find me contributing to open source projects or writing technical articles.</p>
                     <ul class="about-stats">
                         <li>
-                            <span class="stat-number" data-target="150">0</span>
+                            <span class="stat-number" data-target="30">0</span>+
                             <span class="stat-label">Projects Completed</span>
                         </li>
                         <li>
-                            <span class="stat-number" data-target="80">0</span>
-                            <span class="stat-label">Happy Clients</span>
-                        </li>
-                        <li>
-                            <span class="stat-number" data-target="5">0</span>
+                            <span class="stat-number" data-target="5">0</span>+
                             <span class="stat-label">Years Experience</span>
                         </li>
+                        <li>
+                            <span class="stat-number" data-target="12">0</span>+
+                            <span class="stat-label">Open Source Contributions</span>
+                        </li>
                     </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <p class="section-subtitle">Tools and technologies I work with</p>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Frontend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Next.js</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Backend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Express</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">GraphQL</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>DevOps & Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">CI/CD</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Figma</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Some of my recent work</p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-placeholder">E-Commerce Platform</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>E-Commerce Platform</h3>
+                        <p>A full-featured online store with real-time inventory, payment processing, and an admin dashboard. Built with React, Node.js, and Stripe.</p>
+                        <div class="project-tags">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>PostgreSQL</span>
+                            <span>Stripe</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-small btn-primary">Live Demo</a>
+                            <a href="#" class="btn btn-small btn-outline">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-placeholder">Task Manager App</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Task Manager App</h3>
+                        <p>A collaborative project management tool with real-time updates, drag-and-drop boards, and team workspaces. Inspired by Trello.</p>
+                        <div class="project-tags">
+                            <span>Next.js</span>
+                            <span>TypeScript</span>
+                            <span>MongoDB</span>
+                            <span>Socket.io</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-small btn-primary">Live Demo</a>
+                            <a href="#" class="btn btn-small btn-outline">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-placeholder">Weather Dashboard</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Weather Dashboard</h3>
+                        <p>A beautiful weather app with 7-day forecasts, interactive maps, and location-based alerts. Uses OpenWeather API with data caching.</p>
+                        <div class="project-tags">
+                            <span>React</span>
+                            <span>Chart.js</span>
+                            <span>REST API</span>
+                            <span>PWA</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-small btn-primary">Live Demo</a>
+                            <a href="#" class="btn btn-small btn-outline">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-placeholder">Dev Blog</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Dev Blog</h3>
+                        <p>A personal tech blog with markdown support, syntax highlighting, RSS feed, and full-text search. Statically generated for speed.</p>
+                        <div class="project-tags">
+                            <span>Next.js</span>
+                            <span>MDX</span>
+                            <span>Tailwind</span>
+                            <span>Vercel</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-small btn-primary">Live Demo</a>
+                            <a href="#" class="btn btn-small btn-outline">Source Code</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -109,7 +209,7 @@
     <section class="contact" id="contact">
         <div class="container">
             <h2 class="section-title">Get in Touch</h2>
-            <p class="section-subtitle">Have a question or want to work together? Drop us a message.</p>
+            <p class="section-subtitle">Have a project in mind or just want to chat? Send me a message.</p>
             <form class="contact-form" id="contact-form">
                 <div class="form-row">
                     <div class="form-group">
@@ -139,21 +239,30 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <a href="#" class="logo">ABC</a>
+                    <a href="#" class="logo">Portfolio</a>
                     <p>Building modern web experiences with care and precision.</p>
                 </div>
                 <div class="footer-links">
                     <h4>Quick Links</h4>
                     <ul>
                         <li><a href="#home">Home</a></li>
-                        <li><a href="#features">Features</a></li>
                         <li><a href="#about">About</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="footer-social-links">
+                        <a href="#">GitHub</a>
+                        <a href="#">LinkedIn</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 ABC. All rights reserved.</p>
+                <p>&copy; 2026 Alex Johnson. All rights reserved.</p>
             </div>
         </div>
     </footer>
