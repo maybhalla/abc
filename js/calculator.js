@@ -29,20 +29,20 @@
         return closest;
     }
 
-    // Category names for display
-    const CATEGORIES = ['complexity', 'ui', 'data', 'testing', 'risk', 'dependencies'];
+    // Outcome-based category dimensions
+    const CATEGORIES = ['outcome', 'impact', 'reach', 'scope', 'clarity', 'confidence'];
     const MAX_PER_CATEGORY = 8;
 
-    // Presets: values for each category
+    // Presets: outcome-based scenarios
     const PRESETS = {
-        'bugfix': { complexity: 3, ui: 0, data: 1, testing: 2, risk: 1, dependencies: 0 },
-        'ui-tweak': { complexity: 1, ui: 2, data: 0, testing: 0, risk: 0, dependencies: 0 },
-        'new-feature': { complexity: 5, ui: 4, data: 3, testing: 2, risk: 1, dependencies: 1 },
-        'api-integration': { complexity: 3, ui: 1, data: 5, testing: 2, risk: 1, dependencies: 1 },
-        'refactor': { complexity: 5, ui: 0, data: 1, testing: 2, risk: 3, dependencies: 1 },
-        'migration': { complexity: 5, ui: 1, data: 8, testing: 4, risk: 5, dependencies: 2 },
-        'auth-flow': { complexity: 5, ui: 4, data: 3, testing: 4, risk: 3, dependencies: 1 },
-        'spike': { complexity: 2, ui: 0, data: 1, testing: 0, risk: 5, dependencies: 0 }
+        'quick-fix':        { outcome: 1, impact: 0, reach: 1, scope: 1, clarity: 0, confidence: 0 },
+        'ux-improvement':   { outcome: 2, impact: 1, reach: 3, scope: 2, clarity: 1, confidence: 0 },
+        'new-capability':   { outcome: 4, impact: 3, reach: 3, scope: 4, clarity: 1, confidence: 1 },
+        'revenue-feature':  { outcome: 6, impact: 5, reach: 5, scope: 4, clarity: 1, confidence: 1 },
+        'compliance':       { outcome: 2, impact: 8, reach: 5, scope: 4, clarity: 3, confidence: 3 },
+        'platform-shift':   { outcome: 8, impact: 5, reach: 5, scope: 8, clarity: 3, confidence: 5 },
+        'experiment':       { outcome: 4, impact: 3, reach: 1, scope: 1, clarity: 5, confidence: 3 },
+        'tech-debt':        { outcome: 2, impact: 1, reach: 0, scope: 4, clarity: 1, confidence: 1 }
     };
 
     // --- Rate Card (USD/hr) - defaults and labels ---
@@ -69,18 +69,19 @@
         'qa': 1, 'designer': 0, 'devops': 0, 'pm': 0
     };
 
-    // Role allocation weights based on use-case category scores
-    // Determines what % of total hours each role contributes
-    // Keys map: category -> roles that are most involved
+    // Role allocation weights based on outcome-based category scores
+    // Maps: outcome dimension -> how much each role contributes
+    // outcome = what's delivered, impact = business value, reach = user breadth,
+    // scope = system breadth, clarity = definition quality, confidence = delivery risk
     const ROLE_ALLOCATION = {
-        'tech-lead':  { complexity: 0.25, ui: 0.05, data: 0.15, testing: 0.05, risk: 0.30, dependencies: 0.20 },
-        'frontend':   { complexity: 0.15, ui: 0.60, data: 0.05, testing: 0.10, risk: 0.05, dependencies: 0.05 },
-        'backend':    { complexity: 0.30, ui: 0.00, data: 0.45, testing: 0.10, risk: 0.10, dependencies: 0.05 },
-        'fullstack':  { complexity: 0.25, ui: 0.30, data: 0.25, testing: 0.10, risk: 0.05, dependencies: 0.05 },
-        'qa':         { complexity: 0.10, ui: 0.15, data: 0.05, testing: 0.55, risk: 0.10, dependencies: 0.05 },
-        'designer':   { complexity: 0.00, ui: 0.70, data: 0.00, testing: 0.05, risk: 0.05, dependencies: 0.20 },
-        'devops':     { complexity: 0.10, ui: 0.00, data: 0.20, testing: 0.10, risk: 0.20, dependencies: 0.40 },
-        'pm':         { complexity: 0.05, ui: 0.05, data: 0.05, testing: 0.05, risk: 0.30, dependencies: 0.50 }
+        'tech-lead':  { outcome: 0.20, impact: 0.10, reach: 0.05, scope: 0.25, clarity: 0.15, confidence: 0.25 },
+        'frontend':   { outcome: 0.20, impact: 0.10, reach: 0.30, scope: 0.20, clarity: 0.10, confidence: 0.10 },
+        'backend':    { outcome: 0.25, impact: 0.15, reach: 0.10, scope: 0.30, clarity: 0.10, confidence: 0.10 },
+        'fullstack':  { outcome: 0.25, impact: 0.10, reach: 0.20, scope: 0.25, clarity: 0.10, confidence: 0.10 },
+        'qa':         { outcome: 0.15, impact: 0.20, reach: 0.20, scope: 0.15, clarity: 0.15, confidence: 0.15 },
+        'designer':   { outcome: 0.10, impact: 0.15, reach: 0.40, scope: 0.10, clarity: 0.20, confidence: 0.05 },
+        'devops':     { outcome: 0.10, impact: 0.05, reach: 0.05, scope: 0.35, clarity: 0.10, confidence: 0.35 },
+        'pm':         { outcome: 0.10, impact: 0.30, reach: 0.15, scope: 0.05, clarity: 0.25, confidence: 0.15 }
     };
 
     const ROLES = Object.keys(RATE_CARD);
@@ -284,7 +285,7 @@
 
     // Reset to defaults
     function resetAll() {
-        setValues({ complexity: 3, ui: 2, data: 1, testing: 1, risk: 0, dependencies: 0 });
+        setValues({ outcome: 2, impact: 1, reach: 1, scope: 1, clarity: 0, confidence: 0 });
         // Clear active preset
         document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
         // Reset squad

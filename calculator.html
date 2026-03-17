@@ -27,8 +27,8 @@
     <!-- Calculator Hero -->
     <section class="calc-hero">
         <div class="container">
-            <h1 class="hero-title">Story Point <span class="highlight">Calculator</span></h1>
-            <p class="hero-subtitle">Estimate effort for your user stories by evaluating complexity across different use-case dimensions. Select the factors that apply and get an instant story point estimate.</p>
+            <h1 class="hero-title">Outcome-Based <span class="highlight">Estimator</span></h1>
+            <p class="hero-subtitle">Estimate effort by focusing on business outcomes, not technical complexity. Define what you're delivering, its impact, and how confident the team is to get an instant story point and cost estimate.</p>
         </div>
     </section>
 
@@ -39,270 +39,277 @@
                 <!-- Left: Use Case Categories -->
                 <div class="calc-categories">
 
-                    <!-- 1. Complexity -->
-                    <div class="calc-card" data-category="complexity">
+                    <!-- 1. Outcome Type -->
+                    <div class="calc-card" data-category="outcome">
                         <div class="calc-card-header">
-                            <span class="calc-card-icon">&#129513;</span>
-                            <h3>Complexity</h3>
+                            <span class="calc-card-icon">&#127919;</span>
+                            <h3>Outcome Type</h3>
                         </div>
-                        <p class="calc-card-desc">How complex is the logic, algorithms, or business rules involved?</p>
+                        <p class="calc-card-desc">What business outcome is this story delivering?</p>
                         <div class="calc-options">
                             <label class="calc-option">
-                                <input type="radio" name="complexity" value="1">
+                                <input type="radio" name="outcome" value="1">
                                 <span class="option-content">
-                                    <span class="option-label">Trivial</span>
-                                    <span class="option-detail">Simple CRUD, no logic</span>
+                                    <span class="option-label">Operational Fix</span>
+                                    <span class="option-detail">Bug fix, config change, patch</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="complexity" value="2">
+                                <input type="radio" name="outcome" value="2" checked>
+                                <span class="option-content">
+                                    <span class="option-label">Improvement</span>
+                                    <span class="option-detail">Enhance existing feature or workflow</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="outcome" value="4">
+                                <span class="option-content">
+                                    <span class="option-label">New Capability</span>
+                                    <span class="option-detail">Net-new feature or user journey</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="outcome" value="6">
+                                <span class="option-content">
+                                    <span class="option-label">Revenue Enabler</span>
+                                    <span class="option-detail">Unlocks monetization, new market, or upsell</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="outcome" value="8">
+                                <span class="option-content">
+                                    <span class="option-label">Strategic Initiative</span>
+                                    <span class="option-detail">Platform shift, new product line, M&A integration</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Business Impact -->
+                    <div class="calc-card" data-category="impact">
+                        <div class="calc-card-header">
+                            <span class="calc-card-icon">&#128200;</span>
+                            <h3>Business Impact</h3>
+                        </div>
+                        <p class="calc-card-desc">What is the expected measurable impact on business metrics?</p>
+                        <div class="calc-options">
+                            <label class="calc-option">
+                                <input type="radio" name="impact" value="0">
+                                <span class="option-content">
+                                    <span class="option-label">Negligible</span>
+                                    <span class="option-detail">Internal hygiene, no direct metric</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="impact" value="1" checked>
                                 <span class="option-content">
                                     <span class="option-label">Low</span>
-                                    <span class="option-detail">Basic conditionals, simple validation</span>
+                                    <span class="option-detail">Minor efficiency gain or UX polish</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="complexity" value="3" checked>
+                                <input type="radio" name="impact" value="3">
                                 <span class="option-content">
                                     <span class="option-label">Moderate</span>
-                                    <span class="option-detail">Multiple conditions, state management</span>
+                                    <span class="option-detail">Measurable conversion, retention, or cost saving</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="complexity" value="5">
+                                <input type="radio" name="impact" value="5">
                                 <span class="option-content">
                                     <span class="option-label">High</span>
-                                    <span class="option-detail">Complex algorithms, multi-step workflows</span>
+                                    <span class="option-detail">Significant revenue or growth impact</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="complexity" value="8">
+                                <input type="radio" name="impact" value="8">
                                 <span class="option-content">
-                                    <span class="option-label">Very High</span>
-                                    <span class="option-detail">Advanced logic, real-time processing</span>
+                                    <span class="option-label">Critical</span>
+                                    <span class="option-detail">Company-level KPI, compliance, or survival</span>
                                 </span>
                             </label>
                         </div>
                     </div>
 
-                    <!-- 2. UI/UX Effort -->
-                    <div class="calc-card" data-category="ui">
+                    <!-- 3. User Reach -->
+                    <div class="calc-card" data-category="reach">
                         <div class="calc-card-header">
-                            <span class="calc-card-icon">&#127912;</span>
-                            <h3>UI / UX Effort</h3>
+                            <span class="calc-card-icon">&#128101;</span>
+                            <h3>User Reach</h3>
                         </div>
-                        <p class="calc-card-desc">How much front-end design, layout, and interaction work is required?</p>
+                        <p class="calc-card-desc">How many users, customers, or stakeholders will this outcome affect?</p>
                         <div class="calc-options">
                             <label class="calc-option">
-                                <input type="radio" name="ui" value="0">
+                                <input type="radio" name="reach" value="0">
                                 <span class="option-content">
-                                    <span class="option-label">None</span>
-                                    <span class="option-detail">Backend-only, no UI changes</span>
+                                    <span class="option-label">Internal Only</span>
+                                    <span class="option-detail">Team-facing, ops tooling</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="ui" value="1">
+                                <input type="radio" name="reach" value="1" checked>
                                 <span class="option-content">
-                                    <span class="option-label">Minor</span>
-                                    <span class="option-detail">Small text/style tweaks</span>
+                                    <span class="option-label">Small Segment</span>
+                                    <span class="option-detail">Niche user group or beta cohort</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="ui" value="2" checked>
+                                <input type="radio" name="reach" value="3">
                                 <span class="option-content">
-                                    <span class="option-label">Moderate</span>
-                                    <span class="option-detail">New component or form</span>
+                                    <span class="option-label">Large Segment</span>
+                                    <span class="option-detail">Major user cohort or key personas</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="ui" value="4">
+                                <input type="radio" name="reach" value="5">
                                 <span class="option-content">
-                                    <span class="option-label">Significant</span>
-                                    <span class="option-detail">New page, responsive layouts</span>
+                                    <span class="option-label">All Users</span>
+                                    <span class="option-detail">Entire user base impacted</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="ui" value="6">
+                                <input type="radio" name="reach" value="7">
                                 <span class="option-content">
-                                    <span class="option-label">Major</span>
-                                    <span class="option-detail">Complex animations, drag-and-drop, charts</span>
+                                    <span class="option-label">External / Public</span>
+                                    <span class="option-detail">Partners, public APIs, marketplace</span>
                                 </span>
                             </label>
                         </div>
                     </div>
 
-                    <!-- 3. Data & Integration -->
-                    <div class="calc-card" data-category="data">
+                    <!-- 4. Scope of Change -->
+                    <div class="calc-card" data-category="scope">
                         <div class="calc-card-header">
-                            <span class="calc-card-icon">&#128450;</span>
-                            <h3>Data & Integration</h3>
+                            <span class="calc-card-icon">&#128204;</span>
+                            <h3>Scope of Change</h3>
                         </div>
-                        <p class="calc-card-desc">How many data sources, APIs, or integrations are involved?</p>
+                        <p class="calc-card-desc">How broadly does this outcome touch the system and processes?</p>
                         <div class="calc-options">
                             <label class="calc-option">
-                                <input type="radio" name="data" value="0">
+                                <input type="radio" name="scope" value="1" checked>
                                 <span class="option-content">
-                                    <span class="option-label">None</span>
-                                    <span class="option-detail">Static data, no APIs</span>
+                                    <span class="option-label">Single Component</span>
+                                    <span class="option-detail">One module, one screen, one service</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="data" value="1" checked>
+                                <input type="radio" name="scope" value="2">
                                 <span class="option-content">
-                                    <span class="option-label">Single API</span>
-                                    <span class="option-detail">One endpoint, simple request/response</span>
+                                    <span class="option-label">Multiple Components</span>
+                                    <span class="option-detail">2-3 related modules or screens</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="data" value="3">
+                                <input type="radio" name="scope" value="4">
                                 <span class="option-content">
-                                    <span class="option-label">Multiple APIs</span>
-                                    <span class="option-detail">Several endpoints, data joining</span>
+                                    <span class="option-label">Cross-Service</span>
+                                    <span class="option-detail">Multiple services, shared libraries</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="data" value="5">
+                                <input type="radio" name="scope" value="6">
                                 <span class="option-content">
-                                    <span class="option-label">External Systems</span>
-                                    <span class="option-detail">Third-party services, webhooks, OAuth</span>
+                                    <span class="option-label">System-Wide</span>
+                                    <span class="option-detail">Architecture change, data model shift</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="data" value="8">
+                                <input type="radio" name="scope" value="8">
                                 <span class="option-content">
-                                    <span class="option-label">Complex Pipeline</span>
-                                    <span class="option-detail">ETL, event-driven, multi-system sync</span>
+                                    <span class="option-label">Cross-Platform</span>
+                                    <span class="option-detail">Web, mobile, API, infra all affected</span>
                                 </span>
                             </label>
                         </div>
                     </div>
 
-                    <!-- 4. Testing Requirements -->
-                    <div class="calc-card" data-category="testing">
+                    <!-- 5. Definition of Done -->
+                    <div class="calc-card" data-category="clarity">
                         <div class="calc-card-header">
                             <span class="calc-card-icon">&#9989;</span>
-                            <h3>Testing Requirements</h3>
+                            <h3>Definition of Done</h3>
                         </div>
-                        <p class="calc-card-desc">What level of testing is needed to ensure quality?</p>
+                        <p class="calc-card-desc">How clearly can you measure success for this outcome?</p>
                         <div class="calc-options">
                             <label class="calc-option">
-                                <input type="radio" name="testing" value="0">
+                                <input type="radio" name="clarity" value="0" checked>
                                 <span class="option-content">
-                                    <span class="option-label">Minimal</span>
-                                    <span class="option-detail">Quick smoke test is sufficient</span>
+                                    <span class="option-label">Crystal Clear</span>
+                                    <span class="option-detail">Exact acceptance criteria, metrics defined</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="testing" value="1" checked>
-                                <span class="option-content">
-                                    <span class="option-label">Unit Tests</span>
-                                    <span class="option-detail">Standard unit test coverage</span>
-                                </span>
-                            </label>
-                            <label class="calc-option">
-                                <input type="radio" name="testing" value="2">
-                                <span class="option-content">
-                                    <span class="option-label">Integration</span>
-                                    <span class="option-detail">Unit + integration tests</span>
-                                </span>
-                            </label>
-                            <label class="calc-option">
-                                <input type="radio" name="testing" value="4">
-                                <span class="option-content">
-                                    <span class="option-label">End-to-End</span>
-                                    <span class="option-detail">Full E2E, cross-browser, accessibility</span>
-                                </span>
-                            </label>
-                            <label class="calc-option">
-                                <input type="radio" name="testing" value="6">
-                                <span class="option-content">
-                                    <span class="option-label">Comprehensive</span>
-                                    <span class="option-detail">Performance, security, load testing</span>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- 5. Uncertainty / Risk -->
-                    <div class="calc-card" data-category="risk">
-                        <div class="calc-card-header">
-                            <span class="calc-card-icon">&#9888;&#65039;</span>
-                            <h3>Uncertainty / Risk</h3>
-                        </div>
-                        <p class="calc-card-desc">How much unknowns, dependencies, or risk does this story carry?</p>
-                        <div class="calc-options">
-                            <label class="calc-option">
-                                <input type="radio" name="risk" value="0" checked>
+                                <input type="radio" name="clarity" value="1">
                                 <span class="option-content">
                                     <span class="option-label">Well-Defined</span>
-                                    <span class="option-detail">Clear requirements, known solution</span>
+                                    <span class="option-detail">Clear goal, some edge cases to discover</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="risk" value="1">
+                                <input type="radio" name="clarity" value="3">
                                 <span class="option-content">
-                                    <span class="option-label">Some Unknowns</span>
-                                    <span class="option-detail">Minor ambiguity, might need spike</span>
+                                    <span class="option-label">Partially Defined</span>
+                                    <span class="option-detail">General direction, needs stakeholder alignment</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="risk" value="3">
+                                <input type="radio" name="clarity" value="5">
                                 <span class="option-content">
-                                    <span class="option-label">Moderate Risk</span>
-                                    <span class="option-detail">New tech, unclear dependencies</span>
+                                    <span class="option-label">Ambiguous</span>
+                                    <span class="option-detail">Vague requirements, discovery needed</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="risk" value="5">
+                                <input type="radio" name="clarity" value="8">
                                 <span class="option-content">
-                                    <span class="option-label">High Risk</span>
-                                    <span class="option-detail">Major unknowns, external blockers</span>
-                                </span>
-                            </label>
-                            <label class="calc-option">
-                                <input type="radio" name="risk" value="8">
-                                <span class="option-content">
-                                    <span class="option-label">Very High Risk</span>
-                                    <span class="option-detail">Research-level, experimental, uncharted</span>
+                                    <span class="option-label">Exploratory</span>
+                                    <span class="option-detail">Unknown outcome, hypothesis-driven</span>
                                 </span>
                             </label>
                         </div>
                     </div>
 
-                    <!-- 6. Dependencies & Coordination -->
-                    <div class="calc-card" data-category="dependencies">
+                    <!-- 6. Delivery Confidence -->
+                    <div class="calc-card" data-category="confidence">
                         <div class="calc-card-header">
-                            <span class="calc-card-icon">&#128279;</span>
-                            <h3>Dependencies & Coordination</h3>
+                            <span class="calc-card-icon">&#128170;</span>
+                            <h3>Delivery Confidence</h3>
                         </div>
-                        <p class="calc-card-desc">How many teams, services, or people need to coordinate?</p>
+                        <p class="calc-card-desc">How confident is the team in delivering this outcome within one sprint?</p>
                         <div class="calc-options">
                             <label class="calc-option">
-                                <input type="radio" name="dependencies" value="0" checked>
+                                <input type="radio" name="confidence" value="0" checked>
                                 <span class="option-content">
-                                    <span class="option-label">Self-Contained</span>
-                                    <span class="option-detail">No cross-team dependency</span>
+                                    <span class="option-label">Very High</span>
+                                    <span class="option-detail">Done this before, clear path</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="dependencies" value="1">
+                                <input type="radio" name="confidence" value="1">
                                 <span class="option-content">
-                                    <span class="option-label">One Team</span>
-                                    <span class="option-detail">Needs input from one other team</span>
+                                    <span class="option-label">High</span>
+                                    <span class="option-detail">Known tech, minor unknowns</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="dependencies" value="2">
+                                <input type="radio" name="confidence" value="3">
                                 <span class="option-content">
-                                    <span class="option-label">Multi-Team</span>
-                                    <span class="option-detail">2-3 teams need to align</span>
+                                    <span class="option-label">Moderate</span>
+                                    <span class="option-detail">Some new tech or dependencies</span>
                                 </span>
                             </label>
                             <label class="calc-option">
-                                <input type="radio" name="dependencies" value="4">
+                                <input type="radio" name="confidence" value="5">
                                 <span class="option-content">
-                                    <span class="option-label">Cross-Org</span>
-                                    <span class="option-detail">Multiple orgs, vendor coordination</span>
+                                    <span class="option-label">Low</span>
+                                    <span class="option-detail">Significant unknowns, external blockers</span>
+                                </span>
+                            </label>
+                            <label class="calc-option">
+                                <input type="radio" name="confidence" value="8">
+                                <span class="option-content">
+                                    <span class="option-label">Very Low</span>
+                                    <span class="option-detail">Uncharted territory, may need pivot</span>
                                 </span>
                             </label>
                         </div>
@@ -423,46 +430,46 @@
                         <div class="result-breakdown" id="result-breakdown">
                             <h4>Breakdown</h4>
                             <div class="breakdown-row">
-                                <span>Complexity</span>
+                                <span>Outcome Type</span>
                                 <div class="breakdown-bar-wrap">
-                                    <div class="breakdown-bar" data-cat="complexity" style="width: 37.5%"></div>
+                                    <div class="breakdown-bar" data-cat="outcome" style="width: 25%"></div>
                                 </div>
-                                <span class="breakdown-val" data-cat="complexity">3</span>
+                                <span class="breakdown-val" data-cat="outcome">2</span>
                             </div>
                             <div class="breakdown-row">
-                                <span>UI / UX</span>
+                                <span>Impact</span>
                                 <div class="breakdown-bar-wrap">
-                                    <div class="breakdown-bar" data-cat="ui" style="width: 25%"></div>
+                                    <div class="breakdown-bar" data-cat="impact" style="width: 12.5%"></div>
                                 </div>
-                                <span class="breakdown-val" data-cat="ui">2</span>
+                                <span class="breakdown-val" data-cat="impact">1</span>
                             </div>
                             <div class="breakdown-row">
-                                <span>Data & Integration</span>
+                                <span>User Reach</span>
                                 <div class="breakdown-bar-wrap">
-                                    <div class="breakdown-bar" data-cat="data" style="width: 12.5%"></div>
+                                    <div class="breakdown-bar" data-cat="reach" style="width: 12.5%"></div>
                                 </div>
-                                <span class="breakdown-val" data-cat="data">1</span>
+                                <span class="breakdown-val" data-cat="reach">1</span>
                             </div>
                             <div class="breakdown-row">
-                                <span>Testing</span>
+                                <span>Scope</span>
                                 <div class="breakdown-bar-wrap">
-                                    <div class="breakdown-bar" data-cat="testing" style="width: 12.5%"></div>
+                                    <div class="breakdown-bar" data-cat="scope" style="width: 12.5%"></div>
                                 </div>
-                                <span class="breakdown-val" data-cat="testing">1</span>
+                                <span class="breakdown-val" data-cat="scope">1</span>
                             </div>
                             <div class="breakdown-row">
-                                <span>Risk</span>
+                                <span>Clarity</span>
                                 <div class="breakdown-bar-wrap">
-                                    <div class="breakdown-bar" data-cat="risk" style="width: 0%"></div>
+                                    <div class="breakdown-bar" data-cat="clarity" style="width: 0%"></div>
                                 </div>
-                                <span class="breakdown-val" data-cat="risk">0</span>
+                                <span class="breakdown-val" data-cat="clarity">0</span>
                             </div>
                             <div class="breakdown-row">
-                                <span>Dependencies</span>
+                                <span>Confidence</span>
                                 <div class="breakdown-bar-wrap">
-                                    <div class="breakdown-bar" data-cat="dependencies" style="width: 0%"></div>
+                                    <div class="breakdown-bar" data-cat="confidence" style="width: 0%"></div>
                                 </div>
-                                <span class="breakdown-val" data-cat="dependencies">0</span>
+                                <span class="breakdown-val" data-cat="confidence">0</span>
                             </div>
                         </div>
                         <button class="btn btn-outline calc-reset-btn" id="reset-btn">Reset All</button>
@@ -510,45 +517,45 @@
                         <h3>Quick Presets</h3>
                         <p class="presets-desc">Load common use-case scenarios to start from.</p>
                         <div class="presets-grid">
-                            <button class="preset-btn" data-preset="bugfix">
-                                <span class="preset-icon">&#128027;</span>
-                                <span class="preset-name">Bug Fix</span>
+                            <button class="preset-btn" data-preset="quick-fix">
+                                <span class="preset-icon">&#128295;</span>
+                                <span class="preset-name">Quick Fix</span>
+                                <span class="preset-pts">1-3 pts</span>
+                            </button>
+                            <button class="preset-btn" data-preset="ux-improvement">
+                                <span class="preset-icon">&#128171;</span>
+                                <span class="preset-name">UX Improvement</span>
                                 <span class="preset-pts">3-5 pts</span>
                             </button>
-                            <button class="preset-btn" data-preset="ui-tweak">
-                                <span class="preset-icon">&#127912;</span>
-                                <span class="preset-name">UI Tweak</span>
-                                <span class="preset-pts">1-2 pts</span>
-                            </button>
-                            <button class="preset-btn" data-preset="new-feature">
+                            <button class="preset-btn" data-preset="new-capability">
                                 <span class="preset-icon">&#10024;</span>
-                                <span class="preset-name">New Feature</span>
+                                <span class="preset-name">New Capability</span>
                                 <span class="preset-pts">8-13 pts</span>
                             </button>
-                            <button class="preset-btn" data-preset="api-integration">
-                                <span class="preset-icon">&#128268;</span>
-                                <span class="preset-name">API Integration</span>
-                                <span class="preset-pts">5-8 pts</span>
+                            <button class="preset-btn" data-preset="revenue-feature">
+                                <span class="preset-icon">&#128176;</span>
+                                <span class="preset-name">Revenue Feature</span>
+                                <span class="preset-pts">8-13 pts</span>
                             </button>
-                            <button class="preset-btn" data-preset="refactor">
-                                <span class="preset-icon">&#9881;</span>
-                                <span class="preset-name">Refactor</span>
-                                <span class="preset-pts">3-8 pts</span>
+                            <button class="preset-btn" data-preset="compliance">
+                                <span class="preset-icon">&#128220;</span>
+                                <span class="preset-name">Compliance</span>
+                                <span class="preset-pts">5-13 pts</span>
                             </button>
-                            <button class="preset-btn" data-preset="migration">
+                            <button class="preset-btn" data-preset="platform-shift">
                                 <span class="preset-icon">&#128640;</span>
-                                <span class="preset-name">Data Migration</span>
+                                <span class="preset-name">Platform Shift</span>
                                 <span class="preset-pts">13-21 pts</span>
                             </button>
-                            <button class="preset-btn" data-preset="auth-flow">
-                                <span class="preset-icon">&#128274;</span>
-                                <span class="preset-name">Auth Flow</span>
-                                <span class="preset-pts">8-13 pts</span>
-                            </button>
-                            <button class="preset-btn" data-preset="spike">
+                            <button class="preset-btn" data-preset="experiment">
                                 <span class="preset-icon">&#128300;</span>
-                                <span class="preset-name">Research Spike</span>
-                                <span class="preset-pts">3-5 pts</span>
+                                <span class="preset-name">Experiment</span>
+                                <span class="preset-pts">3-8 pts</span>
+                            </button>
+                            <button class="preset-btn" data-preset="tech-debt">
+                                <span class="preset-icon">&#9881;</span>
+                                <span class="preset-name">Tech Debt</span>
+                                <span class="preset-pts">3-8 pts</span>
                             </button>
                         </div>
                     </div>
@@ -575,43 +582,43 @@
     <!-- Reference Guide -->
     <section class="reference-section">
         <div class="container">
-            <h2 class="section-title">Story Points Reference</h2>
-            <p class="section-subtitle">A quick guide to understanding story point values and t-shirt sizes</p>
+            <h2 class="section-title">Outcome-Based Reference</h2>
+            <p class="section-subtitle">Story points mapped to typical business outcomes and delivery expectations</p>
             <div class="reference-grid">
                 <div class="ref-card">
                     <div class="ref-points">1</div>
                     <div class="ref-size">XS</div>
-                    <p>Trivial change. Config update, copy fix, one-line change.</p>
+                    <p>Quick operational fix. Known issue, clear solution, no user-facing change.</p>
                 </div>
                 <div class="ref-card">
                     <div class="ref-points">2</div>
                     <div class="ref-size">XS</div>
-                    <p>Small, well-understood task. Simple UI tweak, basic validation.</p>
+                    <p>Minor improvement. Small UX polish, copy update, or config toggle.</p>
                 </div>
                 <div class="ref-card">
                     <div class="ref-points">3</div>
                     <div class="ref-size">S</div>
-                    <p>Small feature or bug fix with clear scope and minor testing.</p>
+                    <p>Targeted improvement. Clear user benefit, single-component change.</p>
                 </div>
                 <div class="ref-card">
                     <div class="ref-points">5</div>
                     <div class="ref-size">M</div>
-                    <p>Moderate effort. New component, API endpoint, or workflow step.</p>
+                    <p>Meaningful outcome. New user workflow, measurable metric impact.</p>
                 </div>
                 <div class="ref-card">
                     <div class="ref-points">8</div>
                     <div class="ref-size">L</div>
-                    <p>Significant work. Full feature with UI, logic, tests, and integration.</p>
+                    <p>Significant capability. Multi-component feature, cross-team delivery.</p>
                 </div>
                 <div class="ref-card">
                     <div class="ref-points">13</div>
                     <div class="ref-size">XL</div>
-                    <p>Large story. Multi-component feature, complex data flows.</p>
+                    <p>Major initiative. Revenue-impacting, multi-sprint, broad user reach.</p>
                 </div>
                 <div class="ref-card">
                     <div class="ref-points">21</div>
                     <div class="ref-size">XXL</div>
-                    <p>Very large. Should likely be broken down into smaller stories.</p>
+                    <p>Strategic program. Should be decomposed into smaller outcomes.</p>
                 </div>
             </div>
         </div>
@@ -697,49 +704,49 @@
                 <button class="btn btn-outline" id="reset-rates-btn">Reset to Defaults</button>
             </div>
             <div class="ratecard-use-cases">
-                <h3>Cost by Use Case (Sample Estimates)</h3>
+                <h3>Cost by Outcome (Sample Estimates)</h3>
                 <div class="usecase-cost-grid">
                     <div class="usecase-cost-card">
-                        <div class="usecase-cost-icon">&#128027;</div>
-                        <h4>Bug Fix</h4>
-                        <div class="usecase-cost-sp">3-5 SP</div>
-                        <div class="usecase-cost-range">$2,400 - $5,500</div>
-                        <p>1 backend dev + 1 QA, 18-30 hrs</p>
+                        <div class="usecase-cost-icon">&#128295;</div>
+                        <h4>Quick Fix</h4>
+                        <div class="usecase-cost-sp">1-3 SP</div>
+                        <div class="usecase-cost-range">$800 - $3,600</div>
+                        <p>Operational fix, 1-2 devs, 6-18 hrs</p>
                     </div>
                     <div class="usecase-cost-card">
-                        <div class="usecase-cost-icon">&#127912;</div>
-                        <h4>UI Tweak</h4>
-                        <div class="usecase-cost-sp">1-2 SP</div>
-                        <div class="usecase-cost-range">$800 - $2,200</div>
-                        <p>1 frontend dev, 6-16 hrs</p>
+                        <div class="usecase-cost-icon">&#128171;</div>
+                        <h4>UX Improvement</h4>
+                        <div class="usecase-cost-sp">3-5 SP</div>
+                        <div class="usecase-cost-range">$3,600 - $7,500</div>
+                        <p>Designer + frontend, 18-30 hrs</p>
                     </div>
                     <div class="usecase-cost-card">
                         <div class="usecase-cost-icon">&#10024;</div>
-                        <h4>New Feature</h4>
+                        <h4>New Capability</h4>
                         <div class="usecase-cost-sp">8-13 SP</div>
                         <div class="usecase-cost-range">$12,000 - $28,000</div>
                         <p>Full squad, 48-78 hrs</p>
                     </div>
                     <div class="usecase-cost-card">
-                        <div class="usecase-cost-icon">&#128268;</div>
-                        <h4>API Integration</h4>
-                        <div class="usecase-cost-sp">5-8 SP</div>
-                        <div class="usecase-cost-range">$5,500 - $14,000</div>
-                        <p>1 backend + 1 frontend + 1 QA, 30-48 hrs</p>
+                        <div class="usecase-cost-icon">&#128176;</div>
+                        <h4>Revenue Feature</h4>
+                        <div class="usecase-cost-sp">8-13 SP</div>
+                        <div class="usecase-cost-range">$14,000 - $30,000</div>
+                        <p>Full squad + PM, 48-78 hrs</p>
                     </div>
                     <div class="usecase-cost-card">
-                        <div class="usecase-cost-icon">&#128274;</div>
-                        <h4>Auth Flow</h4>
-                        <div class="usecase-cost-sp">8-13 SP</div>
-                        <div class="usecase-cost-range">$14,000 - $28,000</div>
-                        <p>Full squad + security review, 48-78 hrs</p>
+                        <div class="usecase-cost-icon">&#128220;</div>
+                        <h4>Compliance</h4>
+                        <div class="usecase-cost-sp">5-13 SP</div>
+                        <div class="usecase-cost-range">$8,000 - $28,000</div>
+                        <p>Backend + QA + legal review, 30-78 hrs</p>
                     </div>
                     <div class="usecase-cost-card">
                         <div class="usecase-cost-icon">&#128640;</div>
-                        <h4>Data Migration</h4>
+                        <h4>Platform Shift</h4>
                         <div class="usecase-cost-sp">13-21 SP</div>
-                        <div class="usecase-cost-range">$22,000 - $52,000</div>
-                        <p>Backend + DevOps + QA, 78-126 hrs</p>
+                        <div class="usecase-cost-range">$25,000 - $55,000</div>
+                        <p>Full squad + DevOps + TL, 78-126 hrs</p>
                     </div>
                 </div>
             </div>
