@@ -791,6 +791,141 @@
     font-weight: 800;
 }
 
+/* ===== Customer Outcomes Card ===== */
+.outcomes-card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+
+.outcomes-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text-light);
+    text-align: center;
+}
+
+.outcomes-desc {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.outcome-block {
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.outcome-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.outcome-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.outcome-icon {
+    font-size: 1.3rem;
+}
+
+.outcome-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.outcome-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.outcome-metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 10px;
+    font-size: 0.83rem;
+    border-radius: 6px;
+}
+
+.outcome-metric-row span:first-child {
+    color: var(--color-text-light);
+    font-weight: 500;
+}
+
+.outcome-metric-val {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.outcome-metric-highlight {
+    background: var(--color-bg-alt);
+}
+
+.outcome-metric-highlight .outcome-metric-val {
+    color: var(--color-primary);
+    font-weight: 800;
+}
+
+/* TCO highlight */
+.outcome-tco .outcome-metric-highlight .outcome-metric-val {
+    color: #16a34a;
+}
+
+/* Throughput highlight */
+.outcome-throughput .outcome-metric-highlight .outcome-metric-val {
+    color: var(--color-primary);
+}
+
+/* Quality score display */
+.outcome-quality-score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.quality-grade {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
+    padding: 8px 18px;
+    border-radius: var(--radius);
+    background: rgba(22, 163, 74, 0.1);
+    color: #16a34a;
+}
+
+.quality-grade.grade-a { background: rgba(22, 163, 74, 0.1); color: #16a34a; }
+.quality-grade.grade-b { background: rgba(37, 99, 235, 0.1); color: var(--color-primary); }
+.quality-grade.grade-c { background: rgba(234, 179, 8, 0.1); color: #ca8a04; }
+.quality-grade.grade-d { background: rgba(249, 115, 22, 0.1); color: #ea580c; }
+.quality-grade.grade-f { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+.quality-pct {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+}
+
+/* Risk level colors */
+.risk-low { color: #16a34a !important; }
+.risk-medium { color: #ca8a04 !important; }
+.risk-high { color: #ea580c !important; }
+.risk-critical { color: #ef4444 !important; }
+
 /* ===== Rate Card Section ===== */
 .ratecard-section {
     padding: 80px 0;

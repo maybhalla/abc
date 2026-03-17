@@ -86,6 +86,11 @@
 
     const ROLES = Object.keys(RATE_CARD);
 
+    // --- Customer Outcomes: TCO, Throughput, Quality ---
+    const SPRINT_HOURS = 80; // 2-week sprint, 8 hrs/day * 10 days
+    const MAINTENANCE_RATE = 0.20; // 20% of dev cost annually
+    const INFRA_RATE = 0.10; // 10% of dev cost annually
+
     // DOM references
     const resultTotal = document.getElementById('result-total');
     const fibValue = document.getElementById('fib-value');
@@ -207,7 +212,138 @@
         costOptimisticEl.textContent = formatUsd(Math.round(totalCost * 0.8));
         costLikelyEl.textContent = formatUsd(Math.round(totalCost));
         costPessimisticEl.textContent = formatUsd(Math.round(totalCost * 1.4));
+
+        // Update customer outcomes
+        updateCustomerOutcomes(totalCost, totalHours, fib, squadSize, values, roleHours);
     }
+
+    function updateCustomerOutcomes(devCost, totalHours, storyPoints, squadSize, categoryValues, roleHours) {
+        // --- TCO ---
+        const annualMaintenance = devCost * MAINTENANCE_RATE;
+        const annualInfra = devCost * INFRA_RATE;
+        const tco1yr = devCost + annualMaintenance + annualInfra;
+        const tco3yr = devCost + (annualMaintenance + annualInfra) * 3;
+
+        const tcoDevEl = document.getElementById('tco-dev-cost');
+        const tcoMaintEl = document.getElementById('tco-maintenance');
+        const tcoInfraEl = document.getElementById('tco-infra');
+        const tco1yrEl = document.getElementById('tco-1yr');
+        const tco3yrEl = document.getElementById('tco-3yr');
+
+        if (tcoDevEl) tcoDevEl.textContent = formatUsd(Math.round(devCost));
+        if (tcoMaintEl) tcoMaintEl.textContent = formatUsd(Math.round(annualMaintenance)) + '/yr';
+        if (tcoInfraEl) tcoInfraEl.textContent = formatUsd(Math.round(annualInfra)) + '/yr';
+        if (tco1yrEl) tco1yrEl.textContent = formatUsd(Math.round(tco1yr));
+        if (tco3yrEl) tco3yrEl.textContent = formatUsd(Math.round(tco3yr));
+
+        // --- Throughput ---
+        const sprintCapacity = squadSize * SPRINT_HOURS;
+        const hrsPerSp = getHoursPerSp();
+        const velocity = sprintCapacity > 0 && hrsPerSp > 0 ? Math.floor(sprintCapacity / hrsPerSp) : 0;
+        const sprintsNeeded = velocity > 0 ? Math.ceil(storyPoints / velocity) : (storyPoints > 0 ? 1 : 0);
+        const weeksToDeliver = sprintsNeeded * 2;
+        const utilization = sprintCapacity > 0 ? Math.min(100, Math.round((totalHours / sprintCapacity) * 100)) : 0;
+
+        const tpCapEl = document.getElementById('tp-sprint-capacity');
+        const tpVelEl = document.getElementById('tp-velocity');
+        const tpSprintsEl = document.getElementById('tp-sprints-needed');
+        const tpTimelineEl = document.getElementById('tp-timeline');
+        const tpUtilEl = document.getElementById('tp-utilization');
+
+        if (tpCapEl) tpCapEl.textContent = sprintCapacity + ' hrs';
+        if (tpVelEl) tpVelEl.textContent = velocity + ' SP';
+        if (tpSprintsEl) tpSprintsEl.textContent = sprintsNeeded;
+        if (tpTimelineEl) tpTimelineEl.textContent = weeksToDeliver + (weeksToDeliver === 1 ? ' week' : ' weeks');
+        if (tpUtilEl) tpUtilEl.textContent = utilization + '%';
+
+        // --- Quality ---
+        // Quality score is composed of:
+        //   1. QA coverage ratio (QA hours / total hours) — 30% weight
+        //   2. Clarity score (inverse of clarity value, lower = clearer) — 30% weight
+        //   3. Confidence score (inverse of confidence value, lower = more confident) — 25% weight
+        //   4. Squad balance (having diverse roles) — 15% weight
+
+        const qaHours = roleHours['qa'] || 0;
+        const qaRatio = totalHours > 0 ? qaHours / totalHours : 0;
+        const qaCoverageScore = Math.min(1, qaRatio / 0.25); // 25% QA allocation = perfect score
+
+        const clarityVal = categoryValues.clarity || 0;
+        const clarityScore = 1 - (clarityVal / MAX_PER_CATEGORY);
+
+        const confidenceVal = categoryValues.confidence || 0;
+        const confidenceScore = 1 - (confidenceVal / MAX_PER_CATEGORY);
+
+        const squad = getSquad();
+        const activeRoles = ROLES.filter(r => squad[r] > 0).length;
+        const balanceScore = Math.min(1, activeRoles / 4); // 4+ roles = balanced
+
+        const qualityPct = Math.round(
+            (qaCoverageScore * 0.30 + clarityScore * 0.30 + confidenceScore * 0.25 + balanceScore * 0.15) * 100
+        );
+
+        let grade, gradeClass;
+        if (qualityPct >= 90) { grade = 'A'; gradeClass = 'grade-a'; }
+        else if (qualityPct >= 75) { grade = 'B'; gradeClass = 'grade-b'; }
+        else if (qualityPct >= 60) { grade = 'C'; gradeClass = 'grade-c'; }
+        else if (qualityPct >= 40) { grade = 'D'; gradeClass = 'grade-d'; }
+        else { grade = 'F'; gradeClass = 'grade-f'; }
+
+        const gradeEl = document.getElementById('quality-grade');
+        const pctEl = document.getElementById('quality-pct');
+        const qRatioEl = document.getElementById('q-qa-ratio');
+        const qClarityEl = document.getElementById('q-clarity');
+        const qConfEl = document.getElementById('q-confidence');
+        const qRiskEl = document.getElementById('q-risk');
+        const qDefectEl = document.getElementById('q-defect-prob');
+
+        if (gradeEl) {
+            gradeEl.textContent = grade;
+            gradeEl.className = 'quality-grade ' + gradeClass;
+        }
+        if (pctEl) pctEl.textContent = qualityPct + '%';
+        if (qRatioEl) qRatioEl.textContent = Math.round(qaRatio * 100) + '%';
+
+        // Clarity label
+        if (qClarityEl) {
+            if (clarityVal <= 0) qClarityEl.textContent = 'Crystal Clear';
+            else if (clarityVal <= 1) qClarityEl.textContent = 'High';
+            else if (clarityVal <= 3) qClarityEl.textContent = 'Moderate';
+            else if (clarityVal <= 5) qClarityEl.textContent = 'Low';
+            else qClarityEl.textContent = 'Very Low';
+        }
+
+        // Confidence label
+        if (qConfEl) {
+            if (confidenceVal <= 0) qConfEl.textContent = 'Very High';
+            else if (confidenceVal <= 1) qConfEl.textContent = 'High';
+            else if (confidenceVal <= 3) qConfEl.textContent = 'Moderate';
+            else if (confidenceVal <= 5) qConfEl.textContent = 'Low';
+            else qConfEl.textContent = 'Very Low';
+        }
+
+        // Risk level
+        let riskLabel, riskClass;
+        if (qualityPct >= 75) { riskLabel = 'Low'; riskClass = 'risk-low'; }
+        else if (qualityPct >= 55) { riskLabel = 'Medium'; riskClass = 'risk-medium'; }
+        else if (qualityPct >= 35) { riskLabel = 'High'; riskClass = 'risk-high'; }
+        else { riskLabel = 'Critical'; riskClass = 'risk-critical'; }
+
+        if (qRiskEl) {
+            qRiskEl.textContent = riskLabel;
+            qRiskEl.className = 'outcome-metric-val ' + riskClass;
+        }
+
+        // Defect probability (inverse of quality)
+        let defectLabel, defectClass;
+        if (qualityPct >= 80) { defectLabel = 'Low'; defectClass = 'risk-low'; }
+        else if (qualityPct >= 60) { defectLabel = 'Moderate'; defectClass = 'risk-medium'; }
+        else if (qualityPct >= 40) { defectLabel = 'High'; defectClass = 'risk-high'; }
+        else { defectLabel = 'Very High'; defectClass = 'risk-critical'; }
+
+        if (qDefectEl) {
+            qDefectEl.textContent = defectLabel;
+            qDefectEl.className = 'outcome-metric-val ' + defectClass;
+        }
 
     // Get current values from radio buttons
     function getValues() {
